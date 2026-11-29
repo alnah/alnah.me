@@ -1,5 +1,10 @@
-# Inline script hashes are injected into script-src at build time by scripts/generate-headers.ts.
-/*.html
+# Generated sources (inline script hashes, signup form origin) are injected by
+# scripts/generate-headers.ts.
+#
+# The selector is `/*`, not `/*.html`: Cloudflare Pages matches the request
+# path, so clean URLs such as `/a-propos/` never match a `.html` pattern and
+# would silently fall back to the browser defaults.
+/*
   Cache-Control: public, max-age=0, must-revalidate
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://static.cloudflareinsights.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'
   Referrer-Policy: strict-origin-when-cross-origin
@@ -9,35 +14,20 @@
   X-Content-Type-Options: nosniff
   Cross-Origin-Resource-Policy: same-origin
 
+# Hashed assets stay immutable. Cloudflare joins a header declared twice with a
+# comma, so the inherited value is detached before setting the specific one.
 /assets/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /index.json
   Cache-Control: public, max-age=300
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
   X-Robots-Tag: noindex
 
 /rss.xml
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
   X-Robots-Tag: noindex
 
-/LICENSE.txt
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-
-/LICENSES/*
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-
 /raw/posts/*
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
   X-Robots-Tag: noindex
 
 /raw/posts/:slug.md
