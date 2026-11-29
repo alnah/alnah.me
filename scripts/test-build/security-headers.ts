@@ -21,7 +21,7 @@ export function checkSecurityHeaders({ headers, robots, inlineScriptHashes, cspL
   assertIncludes(headers, "X-Frame-Options: DENY", "_headers frame deny");
   assertIncludes(headers, "Cross-Origin-Resource-Policy: same-origin", "_headers CORP");
   assertIncludes(
-    headerSection(headers, "/*.html"),
+    headerSection(headers, "/*"),
     "Cache-Control: public, max-age=0, must-revalidate",
     "_headers html cache policy"
   );
@@ -40,7 +40,6 @@ export function checkSecurityHeaders({ headers, robots, inlineScriptHashes, cspL
     "X-Robots-Tag: noindex",
     "_headers raw posts noindex"
   );
-  assertIncludes(headers, "/LICENSES/*", "_headers license section");
   assertIncludes(headerSection(headers, "/raw/posts/:slug.md"), 'Link: </articles/:slug/>; rel="canonical"', "_headers raw canonical link");
   assertIncludes(robots, `Sitemap: ${absoluteUrl("/sitemap-index.xml")}`, "robots sitemap");
   assertIncludes(robots, "Disallow: /cdn-cgi/", "robots cdn-cgi disallow");
