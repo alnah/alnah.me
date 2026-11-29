@@ -1,9 +1,19 @@
 import fs from "node:fs";
 import path from "node:path";
-import { distDir, executableInlineScriptHashesFromHtml, htmlFiles } from "./test-helpers.ts";
+import { NEWSLETTER } from "../src/config/newsletter.ts";
+import {
+  directiveSources,
+  isInlineScriptHashSource,
+  withGeneratedSources,
+  withSources
+} from "./content-security-policy.ts";
+import {
+  distDir,
+  executableInlineScriptHashesFromHtml,
+  htmlFiles
+} from "./test-helpers.ts";
 
 const headersPath = path.join(distDir, "_headers");
-const SCRIPT_SRC_PATTERN = /script-src(?![\w-])([^;]*);/;
 
 function collectInlineScriptHashes() {
   const hashes = new Set<string>();
@@ -20,11 +30,43 @@ function collectInlineScriptHashes() {
 }
 
 /**
- * The header template ships without hashes, so the built output is the single
- * source of truth. Any stale hash left in the template is dropped first.
+ * Origins the signup form posts to. A cross-origin action missing from
+ * `form-action` is blocked by the browser at submit time, so the value comes
+ * from the newsletter config instead of being duplicated in the template.
  */
-function injectScriptHashes(headers: string, hashes: string[]) {
-  const tokens = hashes.map((hash) => `'${hash}'`);
+function formActionSources() {
+  if (NEWSLETTER.subscribeAction.startsWith("/")) {
+    return [];
+  }
+
+  return [new URL(NEWSLETTER.subscribeAction).origin];
+}
+
+/**
+ * `form-action` is replaced, not extended: the newsletter config is the only
+ * authority on where the form may post, so a provider swap cannot leave the
+ * previous origin authorized. The template therefore has to declare `'self'`
+ * alone, and anything else fails loudly instead of being dropped.
+ */
+function rewriteFormAction(line: string) {
+  const declared = directiveSources(line, "form-action");
+
+  if (declared?.join(" ") !== "'self'") {
+    throw new Error(
+      `_headers form-action must be exactly "'self'" before generation, got: ${declared?.join(" ")}`
+    );
+  }
+
+  return withSources(line, "form-action", ["'self'", ...formActionSources()]);
+}
+
+/**
+ * The header template ships without generated sources, so the built output is
+ * the single source of truth. Generated sources are re-inserted on every
+ * build; the directive helpers keep the rewrite idempotent.
+ */
+function rewriteCsp(headers: string) {
+  const scriptSources = collectInlineScriptHashes().map((hash) => `'${hash}'`);
 
   return headers
     .split("\n")
@@ -33,17 +75,14 @@ function injectScriptHashes(headers: string, hashes: string[]) {
         return line;
       }
 
-      return line.replace(SCRIPT_SRC_PATTERN, (_match, sources) => {
-        const kept = sources
-          .trim()
-          .split(/\s+/)
-          .filter((source: string) => source && !source.startsWith("'sha256-"));
+      const withScripts = withGeneratedSources(
+        line,
+        "script-src",
+        scriptSources,
+        isInlineScriptHashSource
+      );
 
-        const selfIndex = kept.indexOf("'self'");
-        kept.splice(selfIndex >= 0 ? selfIndex + 1 : kept.length, 0, ...tokens);
-
-        return `script-src ${kept.join(" ")};`;
-      });
+      return rewriteFormAction(withScripts);
     })
     .join("\n");
 }
@@ -52,9 +91,8 @@ if (!fs.existsSync(headersPath)) {
   throw new Error("dist/_headers is missing; run the build before generating headers");
 }
 
-const hashes = collectInlineScriptHashes();
 const headers = fs.readFileSync(headersPath, "utf8");
-const nextHeaders = injectScriptHashes(headers, hashes);
+const nextHeaders = rewriteCsp(headers);
 
 fs.writeFileSync(headersPath, nextHeaders, "utf8");
-console.log(`generate-headers: injected ${hashes.length} inline script hash(es) into dist/_headers`);
+console.log(`generate-headers: wrote ${path.relative(process.cwd(), headersPath)}`);
