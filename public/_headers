@@ -14,9 +14,10 @@
   X-Content-Type-Options: nosniff
   Cross-Origin-Resource-Policy: same-origin
 
-# Hashed assets stay immutable. Cloudflare joins a header declared twice with a
-# comma, so the inherited value is detached before setting the specific one.
-/assets/*
+# Astro writes content-hashed files to `/_astro/`, so they can be cached
+# forever. Cloudflare joins a header declared twice with a comma, so the
+# inherited value is detached before setting the specific one.
+/_astro/*
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
