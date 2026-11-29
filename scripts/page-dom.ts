@@ -76,6 +76,13 @@ export function anchorHrefs(doc: PageDocument) {
     .filter((href): href is string => Boolean(href));
 }
 
+/** `action` attributes of every form, in document order. */
+export function formActions(doc: PageDocument) {
+  return byTag(doc, "form")
+    .map((form) => attr(form, "action"))
+    .filter((action): action is string => Boolean(action));
+}
+
 export function normalizeText(value: string) {
   return value
     .replace(/[\u2018\u2019\u02BC]/g, "'")
