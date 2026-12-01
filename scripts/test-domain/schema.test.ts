@@ -26,6 +26,14 @@ test("schema: post frontmatter", () => {
   assert.throws(() => POST_SCHEMA.parse({ ...validPost, draft: "yes" }));
 });
 
+test("schema: post newsletter body", () => {
+  assert.equal(POST_SCHEMA.parse({ ...validPost, newsletter: "Corps" }).newsletter, "Corps");
+  assert.equal(POST_SCHEMA.parse(validPost).newsletter, undefined);
+
+  assert.throws(() => POST_SCHEMA.parse({ ...validPost, newsletter: "" }));
+  assert.throws(() => POST_SCHEMA.parse({ ...validPost, newsletter: 42 }));
+});
+
 test("schema: page frontmatter", () => {
   assert.deepEqual(PAGE_SCHEMA.parse({ title: "À propos" }), { title: "À propos" });
   assert.throws(() => PAGE_SCHEMA.parse({ description: "Sans titre" }));
