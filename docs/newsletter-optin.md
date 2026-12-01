@@ -19,9 +19,8 @@ Constraints carried over from the newsletter policy:
 Two values depend on the instance and must be checked before the first send:
 `{{ .Subscriber.Email }}` and `{{ .OptinURL }}`.
 
-All addresses and URLs in this file are placeholders. Replace `contact@example.com`
-with the real contact address when pasting into Listmonk; never commit a personal
-address here.
+The contact address is the public one declared in `src/config/site.ts`. Never
+commit a personal address here: example values use `example.com`.
 
 ## HTML
 
@@ -127,7 +126,7 @@ address here.
             </p>
             <p style="margin:0 0 8px">
               Les réponses à ce message sont lues. Pour toute question :
-              <a href="mailto:contact@example.com" style="color:#6c757d;text-decoration:underline">contact@example.com</a>
+              <a href="mailto:contact@alnah.me" style="color:#6c757d;text-decoration:underline">contact@alnah.me</a>
             </p>
             <p style="margin:0">
               alnah.me
@@ -170,7 +169,7 @@ Le FLE et la tech
 
 --
 Politique de confidentialité : https://alnah.me/confidentialite/
-Les réponses à ce message sont lues. Pour toute question : contact@example.com
+Les réponses à ce message sont lues. Pour toute question : contact@alnah.me
 alnah.me
 ```
 
