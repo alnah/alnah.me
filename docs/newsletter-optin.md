@@ -71,7 +71,7 @@ commit a personal address here: example values use `example.com`.
 
               <tr>
                 <td style="padding-bottom:12px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.6;color:#212529">
-                  Vous pouvez aussi copier cette adresse dans votre navigateur&nbsp;:
+                  Vous pouvez aussi copier cette URL dans votre navigateur&nbsp;:
                 </td>
               </tr>
 
@@ -152,7 +152,7 @@ newsletter.
 
 [LIEN DE CONFIRMATION]
 
-Vous pouvez aussi copier cette adresse dans votre navigateur&nbsp;:
+Vous pouvez aussi copier cette URL dans votre navigateur :
 [LIEN DE CONFIRMATION]
 
 Si vous n'êtes pas à l'origine de cette demande, ignorez ce message. Sans
