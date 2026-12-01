@@ -41,15 +41,12 @@ Rules:
           <td align="center" style="font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:1.6;color:#6c757d;text-align:center">
 
             <p style="margin:0 0 8px">
-              Vous recevez ce message parce que vous êtes inscrit.<br>
-              Aucune donnée d'ouverture ni de clic n'est enregistrée.
-            </p>
-
-            <p style="margin:0 0 8px">
-              Conformément à la loi «&nbsp;informatique et libertés&nbsp;» du
-              6 janvier 1978 modifiée et au Règlement européen n°&nbsp;2016/679/UE
-              du 27 avril 2016, vous pouvez vous désinscrire à ce lien&nbsp;:
-              <a href="{{ UnsubscribeURL }}" style="color:#343a40;text-decoration:underline">se désinscrire</a>.
+              Vous recevez ce message parce que vous êtes inscrit. Aucune donnée
+              d'ouverture ni de clic n'est enregistrée. Conformément à la loi
+              «&nbsp;informatique et libertés&nbsp;» du 6 janvier 1978 modifiée et au
+              Règlement européen n°&nbsp;2016/679/UE du 27 avril 2016, vous pouvez vous
+              désinscrire à ce lien&nbsp;:
+              <a href="{{ UnsubscribeURL }}" style="color:#343a40;text-decoration:underline;white-space:nowrap">se désinscrire</a>.
             </p>
 
             <p style="margin:0 0 8px">
@@ -78,12 +75,11 @@ is enabled in the admin.
 
 ```
 --
-Vous recevez ce message parce que vous êtes inscrit.
-Aucune donnée d'ouverture ni de clic n'est enregistrée.
-
-Conformément à la loi « informatique et libertés » du 6 janvier 1978
-modifiée et au Règlement européen n° 2016/679/UE du 27 avril 2016, vous
-pouvez vous désinscrire à ce lien : [LIEN DE DÉSINSCRIPTION].
+Vous recevez ce message parce que vous êtes inscrit. Aucune donnée
+d'ouverture ni de clic n'est enregistrée. Conformément à la loi
+« informatique et libertés » du 6 janvier 1978 modifiée et au Règlement
+européen n° 2016/679/UE du 27 avril 2016, vous pouvez vous désinscrire à
+ce lien : [LIEN DE DÉSINSCRIPTION].
 
 Politique de confidentialité : https://alnah.me/confidentialite/
 
