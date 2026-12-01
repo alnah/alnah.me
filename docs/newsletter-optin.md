@@ -92,7 +92,7 @@ address here.
               <tr>
                 <td style="padding-bottom:22px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.6;color:#212529">
                   Si vous n'êtes pas à l'origine de cette demande, ignorez ce message.
-                  Sans clic sur le bouton, l'adresse n'est pas inscrite.
+                  Sans confirmation de votre part, l'adresse n'est pas inscrite.
                 </td>
               </tr>
 
@@ -162,7 +162,7 @@ Vous pouvez aussi copier cette adresse dans votre navigateur&nbsp;:
 [LIEN DE CONFIRMATION]
 
 Si vous n'êtes pas à l'origine de cette demande, ignorez ce message. Sans
-clic sur le bouton, l'adresse n'est pas inscrite.
+confirmation de votre part, l'adresse n'est pas inscrite.
 
 Vous recevrez un courriel à chaque nouvel article, environ deux fois par
 mois. Aucune donnée d'ouverture ni de clic n'est enregistrée, et votre
