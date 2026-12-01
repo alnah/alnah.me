@@ -100,7 +100,7 @@ address here.
                 <td style="padding-bottom:16px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.6;color:#212529">
                   Vous recevrez un courriel à chaque nouvel article, environ deux fois
                   par mois. Aucune donnée d'ouverture ni de clic n'est enregistrée, et
-                  votre adresse n'est ni vendue ni transmise.
+                  votre adresse n'est ni vendue ni transmise. Je respecte vos données privées.
                 </td>
               </tr>
 
@@ -166,7 +166,7 @@ confirmation de votre part, l'adresse n'est pas inscrite.
 
 Vous recevrez un courriel à chaque nouvel article, environ deux fois par
 mois. Aucune donnée d'ouverture ni de clic n'est enregistrée, et votre
-adresse n'est ni vendue ni transmise.
+adresse n'est ni vendue ni transmise. Je respecte vos données privées.
 
 Merci pour votre inscription.
 
