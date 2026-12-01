@@ -16,7 +16,9 @@ export const POST_SCHEMA = z.object({
   lastmod: z.coerce.date().optional(),
   aliases: z.array(z.string().min(1)).optional(),
   publishDate: z.coerce.date().optional(),
-  expiryDate: z.coerce.date().optional()
+  expiryDate: z.coerce.date().optional(),
+  // Body of the newsletter email, written for the inbox, not a copy of the post.
+  newsletter: z.string().min(1).optional()
 });
 
 export type PostFrontmatter = z.infer<typeof POST_SCHEMA>;
