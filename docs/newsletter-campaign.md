@@ -103,6 +103,11 @@ politique de confidentialité : https://alnah.me/confidentialite/
 - Copyright without a year: the file is not reissued to bump a date.
 - Centred, like the confirmation email: the footer is a closing block, not a
   column of prose.
+- The campaign body is capped at 600px, like this footer, so both blocks share
+  one edge. The blog reads at 70ch, about 725px, but 600px holds roughly 71
+  characters at 18.56px, under the 80-character ceiling of WCAG 1.4.8, and
+  matches the width used by Grafana's email templates and by email practice in
+  general. A 725px column would overrun narrow reading panes.
 
 ## To check in the admin
 
