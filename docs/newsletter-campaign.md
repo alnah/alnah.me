@@ -41,23 +41,23 @@ Rules:
           <td align="center" style="font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:1.6;color:#6c757d;text-align:center">
 
             <p style="margin:0 0 8px">
-              Vous recevez ce message parce que vous êtes inscrit. Aucune donnée
-              d'ouverture ni de clic n'est enregistrée.
+              Vous recevez ce message parce que vous êtes inscrit.<br>
+              Aucune donnée d'ouverture ni de clic n'est enregistrée.
             </p>
 
             <p style="margin:0 0 8px">
-              <a href="{{ UnsubscribeURL }}" style="color:#343a40;text-decoration:underline">Se désinscrire</a>
-              &nbsp;&middot;&nbsp;
+              Conformément à la loi «&nbsp;informatique et libertés&nbsp;» du
+              6 janvier 1978 modifiée et au Règlement européen n°&nbsp;2016/679/UE
+              du 27 avril 2016, vous pouvez vous désinscrire à ce lien&nbsp;:
+              <a href="{{ UnsubscribeURL }}" style="color:#343a40;text-decoration:underline">se désinscrire</a>.
+            </p>
+
+            <p style="margin:0 0 8px">
               <a href="https://alnah.me/confidentialite/" style="color:#343a40;text-decoration:underline">Politique de confidentialité</a>
             </p>
 
-            <p style="margin:0 0 8px">
-              Conformément à la loi Informatique et Libertés et au règlement européen
-              sur la protection des données.
-            </p>
-
             <p style="margin:0">
-              © Alexis Nahan &middot; www.alnah.me
+              © Alexis Nahan &bull; www.alnah.me
             </p>
 
           </td>
@@ -78,16 +78,16 @@ is enabled in the admin.
 
 ```
 --
-Vous recevez ce message parce que vous êtes inscrit. Aucune donnée
-d'ouverture ni de clic n'est enregistrée.
+Vous recevez ce message parce que vous êtes inscrit.
+Aucune donnée d'ouverture ni de clic n'est enregistrée.
 
-Se désinscrire : [LIEN DE DÉSINSCRIPTION]
+Conformément à la loi « informatique et libertés » du 6 janvier 1978
+modifiée et au Règlement européen n° 2016/679/UE du 27 avril 2016, vous
+pouvez vous désinscrire à ce lien : [LIEN DE DÉSINSCRIPTION].
+
 Politique de confidentialité : https://alnah.me/confidentialite/
 
-Conformément à la loi Informatique et Libertés et au règlement européen
-sur la protection des données.
-
-© Alexis Nahan · www.alnah.me
+© Alexis Nahan • www.alnah.me
 ```
 
 ## Rationale

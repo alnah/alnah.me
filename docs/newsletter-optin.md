@@ -134,7 +134,7 @@ commit a personal address here: example values use `example.com`.
               <a href="mailto:contact@alnah.me" style="color:#6c757d;text-decoration:underline">contact@alnah.me</a>
             </p>
             <p style="margin:0">
-              www.alnah.me
+              © Alexis Nahan &bull; www.alnah.me
             </p>
           </td>
         </tr>
@@ -175,7 +175,7 @@ Le FLE et la tech
 --
 Politique de confidentialité : https://alnah.me/confidentialite/
 Pour toute question : contact@alnah.me
-www.alnah.me
+© Alexis Nahan • www.alnah.me
 ```
 
 ## Rationale
