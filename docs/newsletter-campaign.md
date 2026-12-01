@@ -31,6 +31,12 @@ Rules:
 ## Footer, HTML
 
 ```html
+<style>
+  @media (max-width: 480px) {
+    .nl-footer { font-size: 12px !important; line-height: 1.5 !important; }
+  }
+</style>
+
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
        style="background:#ffffff">
   <tr>
@@ -38,15 +44,15 @@ Rules:
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
              style="max-width:600px;border-top:1px solid rgba(33,37,41,0.16);padding-top:20px">
         <tr>
-          <td align="center" style="font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:13.44px;line-height:1.6;color:#6c757d;text-align:center">
+          <td class="nl-footer" align="center" style="font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:13.44px;line-height:1.6;color:#6c757d;text-align:center">
 
             <p style="margin:0 0 8px">
               Vous recevez ce message parce que vous êtes inscrit. Aucune donnée
               d'ouverture ni de clic n'est enregistrée. Conformément à la loi
               «&nbsp;informatique et libertés&nbsp;» du 6 janvier 1978 modifiée et au
               Règlement européen n°&nbsp;2016/679/UE du 27 avril 2016, vous pouvez vous
-              désinscrire à ce lien&nbsp;:
-              <a href="{{ UnsubscribeURL }}" style="color:#343a40;text-decoration:underline;white-space:nowrap">se désinscrire</a>.
+              désinscrire à
+              <a href="{{ UnsubscribeURL }}" style="color:#343a40;text-decoration:underline;white-space:nowrap">ce lien</a>.
               Vous pouvez aussi consulter la
               <a href="https://alnah.me/confidentialite/" style="color:#343a40;text-decoration:underline">politique de confidentialité</a>.
             </p>
@@ -77,7 +83,7 @@ Vous recevez ce message parce que vous êtes inscrit. Aucune donnée
 d'ouverture ni de clic n'est enregistrée. Conformément à la loi
 « informatique et libertés » du 6 janvier 1978 modifiée et au Règlement
 européen n° 2016/679/UE du 27 avril 2016, vous pouvez vous désinscrire à
-ce lien : [LIEN DE DÉSINSCRIPTION]. Vous pouvez aussi consulter la
+ce lien. Vous pouvez aussi consulter la
 politique de confidentialité : https://alnah.me/confidentialite/
 
 © Alexis Nahan • www.alnah.me
