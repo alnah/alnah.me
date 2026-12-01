@@ -95,7 +95,7 @@ Visual QA: if visual layout changes, capture desktop, `iPhone SE`, and tablet-si
 Diffs: prefer minimal diffs.
 Commits: keep atomic and reviewable.
 Generated files: never commit `dist/`, `.astro/`, `public/LICENSE.txt`, `public/LICENSES/`, `public/raw/`.
-Scratch docs: never commit `docs/nocommit-*`.
+Scratch docs: never commit `docs/_*.md`.
 
 ## Architecture
 
