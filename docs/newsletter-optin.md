@@ -78,7 +78,7 @@ commit a personal address here: example values use `example.com`.
               <tr>
                 <td style="padding-bottom:26px">
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
-                         style="background:#eff2f7;border-radius:4px">
+                         style="background:#f8f9fa;border-radius:6px">
                     <tr>
                       <td align="center" style="padding:12px 14px;font-family:'IBM Plex Mono',SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.6;color:#495057;word-break:break-all">
                         <a href="{{ .OptinURL }}" style="color:#343a40;text-decoration:underline">{{ .OptinURL }}</a>
@@ -200,10 +200,11 @@ alnah.me
   does not.
 - Thank-you after the button: reads as a courtesy for subscribing, not as a
   claim that the confirmation already happened.
-- Copy-paste URL sits in a pale blue box, `#eff2f7` with a `4px` radius, the
-  same tint The Atlantic uses in its own confirmation email. One tinted block
-  only, on the fallback URL, so the reader can tell the address apart from the
-  prose.
+- Copy-paste URL sits in a box filled with `--color-surface` (`#f8f9fa`) and a
+  `--radius-sm` (`6px`) radius, the same pair as the newsletter panel on the
+  site (`.signup-panel` over `.surface-panel` in
+  `src/components/NewsletterSignup.astro`). One filled block only, so the
+  reader can tell the address apart from the prose.
 - Explicit "ignore this message" exit: an unconfirmed signup produces no
   complaint, because the recipient is told that doing nothing is safe.
 - No postal address in the footer: there is no legal entity to state.
