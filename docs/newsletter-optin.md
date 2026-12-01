@@ -31,111 +31,90 @@ address here.
 </div>
 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
-       style="background:#f8f9fa">
+       style="background:#ffffff">
   <tr>
     <td align="center" style="padding:32px 16px">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
-             style="max-width:600px;background:#ffffff;border-radius:12px">
+             style="max-width:600px;background:#f8f9fa;border:1px solid rgba(33,37,41,0.16);border-radius:16px">
         <tr>
           <td style="padding:40px 24px">
 
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 
-        <tr>
-          <td align="center" style="padding-bottom:36px;font-family:Georgia,'Times New Roman',serif;font-size:24px;line-height:1.3;color:#212529">
-            Le FLE et la tech
-          </td>
-        </tr>
-
-        <tr>
-          <td style="padding-bottom:20px;font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.65;color:#212529">
-            Bonjour,
-          </td>
-        </tr>
-
-        <tr>
-          <td style="padding-bottom:28px;font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.65;color:#212529">
-            Je vérifie que les courriels partent vers la bonne adresse.
-            Confirmez que <strong>{{ .Subscriber.Email }}</strong> est bien
-            celle que vous souhaitez utiliser pour recevoir la newsletter.
-          </td>
-        </tr>
-
-        <tr>
-          <td align="center" style="padding-bottom:32px">
-            <a href="{{ .OptinURL }}"
-               style="display:inline-block;padding:15px 22px;background:#212529;color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;font-weight:600;text-decoration:none;border-radius:6px">
-              Confirmer mon adresse
-            </a>
-          </td>
-        </tr>
-
-        <tr>
-          <td style="padding-bottom:14px;font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.65;color:#212529">
-            Vous pouvez aussi copier cette adresse dans votre navigateur :
-          </td>
-        </tr>
-
-        <tr>
-          <td style="padding-bottom:28px">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
-                   style="border:1px solid #dee2e6;border-radius:8px">
               <tr>
-                <td align="center" style="padding:16px 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.5;color:#343a40;word-break:break-all">
-                  <a href="{{ .OptinURL }}" style="color:#343a40;text-decoration:underline">{{ .OptinURL }}</a>
+                <td align="center" style="padding-bottom:28px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:1.3;letter-spacing:0.04em;text-transform:uppercase;color:#6c757d">
+                  Le FLE et la tech
                 </td>
               </tr>
+
+              <tr>
+                <td align="center" style="padding-bottom:14px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:23px;line-height:1.3;font-weight:600;color:#212529">
+                  Confirmez votre adresse
+                </td>
+              </tr>
+
+              <tr>
+                <td align="center" style="padding-bottom:28px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.6;color:#212529">
+                  Cliquez sur le bouton ci-dessous pour confirmer que
+                  <strong>{{ .Subscriber.Email }}</strong> est bien l'adresse
+                  qui doit recevoir la newsletter.
+                </td>
+              </tr>
+
+              <tr>
+                <td align="center" style="padding-bottom:28px">
+                  <a href="{{ .OptinURL }}"
+                     style="display:inline-block;padding:13px 24px;background:#212529;color:#ffffff;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:15px;font-weight:600;line-height:1.2;text-decoration:none;border-radius:16px">
+                    Confirmer mon adresse
+                  </a>
+                </td>
+              </tr>
+
+              <tr>
+                <td align="center" style="padding-bottom:20px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.6;font-weight:600;color:#212529">
+                  Merci pour votre inscription
+                </td>
+              </tr>
+
+              <tr>
+                <td align="center" style="padding-bottom:28px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.6;color:#212529">
+                  Un courriel à chaque nouvel article, environ deux fois par mois.
+                  Aucune donnée d'ouverture ni de clic n'est enregistrée.
+                </td>
+              </tr>
+
+              <tr>
+                <td style="border-top:1px solid rgba(33,37,41,0.16);padding-top:24px">
+                  <p style="margin:0 0 12px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:1.6;color:#6c757d">
+                    Si vous n'êtes pas à l'origine de cette demande, ignorez ce message.
+                    Sans clic sur le bouton, l'adresse n'est pas inscrite.
+                  </p>
+                  <p style="margin:0 0 12px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:1.6;color:#6c757d">
+                    Vous pouvez aussi copier cette adresse dans votre navigateur :
+                  </p>
+                  <p style="margin:0;padding:12px 14px;background:#f1f3f5;border-radius:6px;font-family:'IBM Plex Mono',SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.5;color:#495057;word-break:break-all;text-align:center">
+                    <a href="{{ .OptinURL }}" style="color:#343a40;text-decoration:underline">{{ .OptinURL }}</a>
+                  </p>
+                </td>
+              </tr>
+
             </table>
-          </td>
-        </tr>
-
-        <tr>
-          <td style="padding-bottom:24px;font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.65;color:#212529">
-            Si vous n'êtes pas à l'origine de cette demande, ignorez ce message.
-            Sans clic sur le bouton, l'adresse n'est pas inscrite.
-          </td>
-        </tr>
-
-        <tr>
-          <td style="padding-bottom:18px;font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.65;color:#212529">
-            Vous recevrez un courriel à chaque nouvel article, environ deux fois
-            par mois. Aucune donnée d'ouverture ni de clic n'est enregistrée, et
-            votre adresse n'est ni vendue ni transmise.
-          </td>
-        </tr>
-
-        <tr>
-          <td style="padding-bottom:34px;font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.65;color:#212529">
-            Merci pour votre inscription.
-          </td>
-        </tr>
-
-        <tr>
-          <td style="font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.65;color:#212529">
-            Alexis Nahan<br>
-            Le FLE et la tech
-          </td>
-        </tr>
-
-      </table>
 
           </td>
         </tr>
       </table>
 
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
-             style="max-width:600px;margin-top:24px">
+             style="max-width:600px;margin-top:20px">
         <tr>
-          <td style="border-top:1px solid #dee2e6;padding-top:20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.6;color:#6c757d">
-            <p style="margin:0 0 10px">
-              <a href="https://alnah.me/confidentialite/" style="color:#6c757d">Politique de confidentialité</a>
-            </p>
-            <p style="margin:0 0 10px">
-              Les réponses à ce message sont lues. Pour toute question :
-              <a href="mailto:contact@example.com" style="color:#6c757d">contact@example.com</a>
+          <td style="font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:1.6;color:#6c757d;text-align:center">
+            <p style="margin:0 0 8px">
+              <a href="https://alnah.me/confidentialite/" style="color:#6c757d;text-decoration:underline">Politique de confidentialité</a>
+              &middot;
+              <a href="mailto:contact@example.com" style="color:#6c757d;text-decoration:underline">contact@example.com</a>
             </p>
             <p style="margin:0">
-              alnah.me
+              Alexis Nahan &middot; alnah.me
             </p>
           </td>
         </tr>
@@ -150,46 +129,49 @@ address here.
 ```
 Le FLE et la tech
 
-Bonjour,
+Confirmez votre adresse
 
-Je vérifie que les courriels partent vers la bonne adresse. Confirmez que
-cette adresse est bien celle que vous souhaitez utiliser pour recevoir la
-newsletter.
+Cliquez sur le lien ci-dessous pour confirmer que cette adresse est bien
+celle qui doit recevoir la newsletter.
 
 [LIEN DE CONFIRMATION]
 
-Vous pouvez aussi copier cette adresse dans votre navigateur :
-[LIEN DE CONFIRMATION]
+Merci pour votre inscription
+
+Un courriel à chaque nouvel article, environ deux fois par mois. Aucune
+donnée d'ouverture ni de clic n'est enregistrée.
 
 Si vous n'êtes pas à l'origine de cette demande, ignorez ce message. Sans
 clic sur le bouton, l'adresse n'est pas inscrite.
 
-Vous recevrez un courriel à chaque nouvel article, environ deux fois par
-mois. Aucune donnée d'ouverture ni de clic n'est enregistrée, et votre
-adresse n'est ni vendue ni transmise.
-
-Merci pour votre inscription.
-
-Alexis Nahan
-Le FLE et la tech
+Vous pouvez aussi copier cette adresse dans votre navigateur :
+[LIEN DE CONFIRMATION]
 
 --
 Politique de confidentialité : https://alnah.me/confidentialite/
-Les réponses à ce message sont lues. Pour toute question : contact@example.com
-alnah.me
+contact@example.com
+Alexis Nahan · alnah.me
 ```
 
 ## Rationale
 
-- Salutation and signature: the email is a letter from one person, not a
-  service notification. It reads as written, not generated.
+- Visual identity comes from the site, not from an email template gallery:
+  Fira Sans for text, IBM Plex Mono for the raw URL, `#f8f9fa` panel on a white
+  page, `1px` rule at 16% opacity, `16px` radius, `#212529` text, `#6c757d`
+  muted, `#343a40` links. Values mirror `src/styles/tokens.css`.
+- Light theme only. No `prefers-color-scheme` branch: the site is read on a
+  white page and the email should not invent a dark variant.
+- The call to action is filled in `#212529`, while site controls are bordered.
+  This is the one deliberate deviation: a bordered button on a pale panel does
+  not read as clickable in an inbox. Switching it back to bordered means
+  `background:#f8f9fa;border:1px solid rgba(33,37,41,0.16);color:#212529`.
+- Fonts fall back to Helvetica or Arial: Fira Sans is not installed on most
+  mail clients. The palette, spacing and radii carry the identity when the font
+  does not.
 - Thank-you after the button: reads as a courtesy for subscribing, not as a
   claim that the confirmation already happened.
-- Copy-paste URL: some clients strip the button styling; the raw link keeps the
-  confirmation possible.
+- Copy-paste URL in mono, on `#f1f3f5`: some clients strip button styling; the
+  raw link keeps the confirmation possible.
 - Explicit "ignore this message" exit: an unconfirmed signup produces no
   complaint, because the recipient is told that doing nothing is safe.
-- No postal address in the footer: there is no legal entity to state. Adding a
-  placeholder address would be worse than omitting it. Revisit if the status
-  changes.
-- Colours come from `src/styles/tokens.css` so the email matches the site.
+- No postal address in the footer: there is no legal entity to state.
