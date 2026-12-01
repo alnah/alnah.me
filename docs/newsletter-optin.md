@@ -47,13 +47,13 @@ commit a personal address here: example values use `example.com`.
               </tr>
 
               <tr>
-                <td style="padding-bottom:18px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.6;color:#212529">
+                <td style="padding-bottom:18px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:18.56px;line-height:1.75;color:#212529">
                   Bonjour,
                 </td>
               </tr>
 
               <tr>
-                <td style="padding-bottom:26px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.6;color:#212529">
+                <td style="padding-bottom:26px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:18.56px;line-height:1.75;color:#212529">
                   Je vérifie que les courriels partent vers la bonne adresse.
                   Confirmez que <strong>{{ .Subscriber.Email }}</strong> est bien
                   celle que vous souhaitez utiliser pour recevoir la newsletter.
@@ -70,7 +70,7 @@ commit a personal address here: example values use `example.com`.
               </tr>
 
               <tr>
-                <td style="padding-bottom:12px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.6;color:#212529">
+                <td style="padding-bottom:12px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:18.56px;line-height:1.75;color:#212529">
                   Vous pouvez aussi copier cette URL dans votre navigateur&nbsp;:
                 </td>
               </tr>
@@ -80,7 +80,7 @@ commit a personal address here: example values use `example.com`.
                   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
                          style="background:#f8f9fa;border-radius:6px">
                     <tr>
-                      <td align="center" style="padding:12px 14px;font-family:'IBM Plex Mono',SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.6;color:#495057;word-break:break-all">
+                      <td align="center" style="padding:12px 14px;font-family:'IBM Plex Mono',SFMono-Regular,Menlo,monospace;font-size:13.44px;line-height:1.6;color:#495057;word-break:break-all">
                         <a href="{{ .OptinURL }}" style="color:#343a40;text-decoration:underline">{{ .OptinURL }}</a>
                       </td>
                     </tr>
@@ -89,14 +89,14 @@ commit a personal address here: example values use `example.com`.
               </tr>
 
               <tr>
-                <td style="padding-bottom:22px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.6;color:#212529">
+                <td style="padding-bottom:22px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:18.56px;line-height:1.75;color:#212529">
                   Si vous n'êtes pas à l'origine de cette demande, ignorez ce message.
                   Sans confirmation de votre part, l'adresse ne sera pas inscrite.
                 </td>
               </tr>
 
               <tr>
-                <td style="padding-bottom:16px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.6;color:#212529">
+                <td style="padding-bottom:16px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:18.56px;line-height:1.75;color:#212529">
                   Vous recevrez un courriel à chaque nouvel article.
                   Aucune donnée d'ouverture ni de clic n'est enregistrée, et votre
                   adresse n'est ni vendue ni transmise. Je respecte vos données privées.
@@ -104,13 +104,13 @@ commit a personal address here: example values use `example.com`.
               </tr>
 
               <tr>
-                <td style="padding-bottom:30px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.6;color:#212529">
+                <td style="padding-bottom:30px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:18.56px;line-height:1.75;color:#212529">
                   Merci pour votre inscription.
                 </td>
               </tr>
 
               <tr>
-                <td style="font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.6;color:#212529">
+                <td style="font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:18.56px;line-height:1.75;color:#212529">
                   Alexis Nahan<br>
                   Le FLE et la tech
                 </td>
@@ -125,7 +125,7 @@ commit a personal address here: example values use `example.com`.
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
              style="max-width:600px;margin-top:16px">
         <tr>
-          <td align="center" style="border-top:1px solid rgba(33,37,41,0.16);padding-top:18px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:1.5;color:#6c757d;text-align:center">
+          <td align="center" style="border-top:1px solid rgba(33,37,41,0.16);padding-top:18px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:13.44px;line-height:1.6;color:#6c757d;text-align:center">
             <p style="margin:0 0 8px">
               <a href="https://alnah.me/confidentialite/" style="color:#6c757d;text-decoration:underline">Politique de confidentialité</a>
             </p>
