@@ -10,10 +10,11 @@
 - Standalone content pages such as `About` and `Privacy`:
   - `src/content/pages/a-propos.md`
   - `src/content/pages/confidentialite.md`
-- System page titles and descriptions shared with generated social images:
-  - `src/lib/content/archive-meta.ts`
+- System page titles:
   - `src/pages/index.astro`
   - `src/pages/404.astro`
+- Archive titles and descriptions shared with generated social images:
+  - `src/lib/content/archive-meta.ts`
 - Archive intros and page layouts:
   - `src/pages/articles/[...page].astro`
   - `src/pages/categories/index.astro`

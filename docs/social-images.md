@@ -36,8 +36,9 @@ photo is not cropped; the circle only masks its corners. Titles are capped at
 72 characters and descriptions at 200 through `truncateText`, which cuts at
 word boundaries.
 
-`BaseLayout` derives `og:image:width` and `og:image:height` for paths under
-`/og/`, and uses `Image de partage pour <title>.` as the default alt text.
+`BaseLayout` sets `og:image:width` and `og:image:height` for generated cards and
+for the default `/og-default.jpg`, and uses `Image de partage pour <title>.` as
+the default alt text.
 `scripts/test-build/social-images.ts` checks file parity, dimensions, and meta
 wiring for every indexable page.
 

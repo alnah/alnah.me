@@ -1,23 +1,26 @@
 # Newsletter double opt-in
 
-Confirmation email sent by Listmonk when someone subscribes. Paste it into the
-double opt-in template in the Listmonk admin (`Campagnes` → `Modèles`, to
-confirm on 6.2.0).
+Confirmation email sent by Listmonk when someone subscribes. It is the
+`subscriber-optin` notification, embedded in the binary
+(`static/email-templates/subscriber-optin.html`), not a template editable from
+the admin: serving this version means shipping the file in the Listmonk build,
+with `subscriber-optin.txt` for the plain-text part.
 
-Design: white card on a light grey page, editorial serif body, centred
-wordmark, compact button, plain-text fallback URL. The letter structure follows
-a newspaper newsletter; the card and colours follow the site.
+Design: white page, Fira Sans body, centred wordmark, compact button, plain-text
+fallback URL. Colours and spacing follow the site.
 
 Constraints carried over from the newsletter policy:
 
 - no tracking pixel, no image, no tracked link: the template must not add any;
-- the button is the single call to action, with a copy-paste URL as fallback;
-- the thank-you line comes after the button, so it thanks for the intent, not
-  for the confirmation;
-- the footer states the identity, the contact address, and the privacy page.
+- the button is the only filled element; the URL below it is the fallback;
+- the thank-you line comes after the button: it thanks for subscribing, not for
+  confirming;
+- the footer carries the contact address and the privacy page.
 
-Two values depend on the instance and must be checked before the first send:
-`{{ .Subscriber.Email }}` and `{{ .OptinURL }}`.
+Two values depend on the instance: `{{ .OptinURL }}` resolves from the Listmonk
+configuration, and `{{ .Subscriber.Email }}` is the address being confirmed. The
+plain-text block keeps `[LIEN DE CONFIRMATION]` placeholders: replace both when
+writing `subscriber-optin.txt`.
 
 The contact address is the public one declared in `src/config/site.ts`. Never
 commit a personal address here: example values use `example.com`.
@@ -189,31 +192,19 @@ Pour toute question, contactez-moi : contact@alnah.me
 
 ## Rationale
 
-- Visual identity copied from the home page and the signup panel, not from an
-  email template gallery: Fira Sans, 17px body on a 1.6 line height, wordmark in
-  weight 700 at normal case, plain white page, no card frame: the only rule is
-  the separator above the footer.
-- Greys are pure neutral (`#212529`, `#495057`, `#6c757d`, `#343a40`), not the
-  cool-tinted greys from `src/styles/tokens.css` (`#212529`, `#6c757d`,
-  `#343a40`). The tokens carry a slight blue cast that reads as a tinted email
-  against the site's white page. Same lightness, no hue.
-- The call to action uses `#343a40` on white text, the same weight as
-  `.signup-button` in `src/components/NewsletterSignup.astro`.
-- No uppercase labels and no letter spacing: the site labels ("articles
-  récents", post metadata) are lowercase and muted. Earlier drafts capitalised
-  the wordmark, which the home page never does.
-- Light theme only. No `prefers-color-scheme` branch: the site is read on a
-  white page and the email should not invent a dark variant.
-- Fonts fall back to Helvetica or Arial: Fira Sans is not installed on most
-  mail clients. Palette, spacing and radii carry the identity when the font
-  does not.
-- Thank-you after the button: reads as a courtesy for subscribing, not as a
-  claim that the confirmation already happened.
-- Copy-paste URL sits in a box filled with `--color-surface` (`#f8f9fa`) and a
-  `--radius-sm` (`6px`) radius, the same pair as the newsletter panel on the
-  site (`.signup-panel` over `.surface-panel` in
-  `src/components/NewsletterSignup.astro`). One filled block only, so the
-  reader can tell the address apart from the prose.
-- Explicit "ignore this message" exit: an unconfirmed signup produces no
-  complaint, because the recipient is told that doing nothing is safe.
-- No postal address in the footer: there is no legal entity to state.
+- Identity copied from the home page and the signup panel: Fira Sans, 17px body
+  at 1.7, wordmark weight 700 in normal case, white page, no card frame. One
+  separator above the footer.
+- Greys are pure neutral (`#212529`, `#495057`, `#6c757d`, `#343a40`): the tokens
+  in `src/styles/tokens.css` carry a slight blue cast that reads as a tinted
+  email against a white page.
+- The button reuses `.signup-button` in
+  `src/components/NewsletterSignup.astro`: `#343a40` fill, 16px radius.
+- Lowercase labels, no letter spacing: the site labels are lowercase and muted.
+- Light theme only: the site is read on a white page.
+- Fallback fonts Helvetica or Arial: most mail clients do not have Fira Sans.
+- Thank-you after the button: it thanks for subscribing, not for confirming.
+- The copy-paste URL sits in one filled block (`#f8f9fa`, 6px radius), the pair
+  used by the signup panel (`.signup-panel` over `.surface-panel`).
+- "Ignore this message" tells the recipient that doing nothing is safe.
+- No postal address: there is no legal entity to state.

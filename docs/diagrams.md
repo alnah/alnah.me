@@ -31,7 +31,8 @@ sequenceDiagram
 Describe the diagram in the surrounding text. See the
 [WAI Complex Images tutorial](https://www.w3.org/WAI/tutorials/images/complex/).
 
-Copies and exports are attributed: title, author, blog, date, CC BY 4.0.
+Raw post exports end with an attribution line: © year, author, license
+(CC BY 4.0).
 
 Keep `mermaid` in `markdown.syntaxHighlight.excludeLangs` in
 `astro.config.mjs`.

@@ -23,9 +23,9 @@ export type SitemapSourcePost = SitemapCategorySource & {
 };
 
 /**
- * Sitemaps may only advertise indexable URLs. An empty category archive is a
- * noindex placeholder, so its path is returned here and filtered out of the
- * sitemap. Unknown categories are ignored: the content schema rejects them.
+ * Sitemaps may only advertise indexable URLs. An empty category archive is not
+ * generated, so its path is returned here and filtered out of the sitemap.
+ * Unknown categories are ignored: the content schema rejects them.
  */
 export function buildEmptyCategoryPaths(posts: SitemapCategorySource[]) {
   const populatedCategories = new Set(

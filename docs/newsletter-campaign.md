@@ -1,7 +1,9 @@
-# Newsletter campaign footer
+# Newsletter campaign template
 
-Footer appended to every campaign sent by Listmonk, plus the subject pattern.
-Paste the footer into the campaign template, after `{{ template "content" . }}`.
+Shell, header, call to action, and footer for every campaign sent by Listmonk,
+plus the subject pattern. Paste the shell into the campaign template, the footer
+at the end of the same template, and the call to action at the end of each
+post's `newsletter` frontmatter.
 
 This is not the confirmation email: that one lives in
 `docs/newsletter-optin.md`.
@@ -10,10 +12,96 @@ This is not the confirmation email: that one lives in
 
 - `{{ TrackView }}`: it inserts the 1x1 open pixel. The default campaign
   template ends with it (`static/email-templates/default.tpl`). Re-adding it
-  would silently undo the no-tracking decision.
+  restores the open pixel and breaks the no-tracking decision.
 - `{{ TrackLink }}` or any rewritten link: click tracking is off, and the footer
   must not reintroduce it.
 - Images, and bold text on the newsletter name.
+
+## Template shell, HTML
+
+Replaces the default campaign template (`static/email-templates/default.tpl`),
+which caps the column at 525px, uses Listmonk's greys, and ends with
+`{{ TrackView }}`. The wordmark block is the one from
+`docs/newsletter-optin.md`: 30px, weight 700, normal case, centred. The content
+slot holds the Markdown body rendered by Listmonk. That HTML has no classes, so
+its typography is set on `.nl-body` in the `<style>` block.
+
+```html
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ .Campaign.Subject }}</title>
+    <style>
+      .nl-body a { color: #343a40; text-decoration: underline; }
+      .nl-body p, .nl-body ul, .nl-body ol { margin: 0 0 18px; }
+      .nl-body h2, .nl-body h3 { margin: 26px 0 12px; font-size: 20px; line-height: 1.3; }
+      @media (min-width: 481px) {
+        .nl-body { font-size: 18.56px !important; line-height: 1.75 !important; }
+        .nl-footer { font-size: 13.44px !important; line-height: 1.6 !important; }
+      }
+    </style>
+  </head>
+  <body style="margin:0;padding:0;background:#ffffff">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+           style="background:#ffffff">
+      <tr>
+        <td align="center" style="padding:32px 16px">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+                 style="max-width:600px">
+            <tr>
+              <td align="center" style="padding-bottom:24px;border-bottom:1px solid rgba(33,37,41,0.16);font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-0.01em;color:#212529">
+                Le FLE et la tech
+              </td>
+            </tr>
+            <tr>
+              <td class="nl-body" style="padding-top:26px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.7;color:#212529">
+                {{ template "content" . }}
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
+```
+
+The footer goes inside the same outer cell, after `{{ template "content" . }}`.
+It has no horizontal padding, so its separator and text align with the body on
+the 600px edge.
+
+## Call to action, HTML
+
+Append inside the post's `newsletter` block scalar, after the body. Every line
+keeps the two-space indentation of the block: a line starting at column zero ends
+the YAML value. The button copies the confirmation email: `#343a40` on white,
+13px/24px padding, 16px radius, 14px label. The Markdown body is rendered with
+raw HTML enabled (`models/common.go:118-121`), so the block survives.
+
+```html
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr>
+    <td align="center" style="padding:6px 0 30px">
+      <a href="https://alnah.me/articles/<slug>/"
+         style="display:inline-block;padding:13px 24px;background:#343a40;color:#ffffff;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:14px;font-weight:400;line-height:1;text-decoration:none;border-radius:16px">
+        Lire l'article
+      </a>
+    </td>
+  </tr>
+</table>
+```
+
+Limits:
+
+- the URL is absolute and canonical, trailing slash included. It is written by
+  hand: nothing derives it from the slug;
+- the plain-text alternative is built from the Markdown body with
+  `markdownToPlainText`, which drops tags: it keeps the label `Lire l'article`
+  and loses the URL. A body that only points to the article through this button
+  leaves text readers without a link, so the body also links to the article in
+  prose.
 
 ## Subject pattern
 
@@ -25,8 +113,8 @@ Rules:
 
 - the newsletter name comes first, so the message is identifiable in an inbox;
 - no promotional prefix, no emoji, no "urgence";
-- the rest of the subject is the article title, unchanged;
-- if the title is very long, truncate it, never the newsletter name.
+- the rest of the subject is the article title, unchanged. Keep titles short:
+  nothing truncates the subject.
 
 ## Footer, HTML
 
@@ -40,7 +128,7 @@ Rules:
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
        style="background:#ffffff">
   <tr>
-    <td align="center" style="padding:0 24px 32px">
+    <td align="center" style="padding:0 0 32px">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
              style="max-width:600px;border-top:1px solid rgba(33,37,41,0.16);padding-top:20px">
         <tr>
@@ -90,7 +178,8 @@ contact@alnah.me. Tous les messages sont lus.
 Vous recevez ce message parce que vous êtes inscrit. Aucune donnée
 d'ouverture ni de clic n'est enregistrée. Conformément à la loi
 « informatique et libertés » du 6 janvier 1978 modifiée et au Règlement
-européen n° 2016/679/UE du 27 avril 2016, vous pouvez vous désinscrire.
+européen n° 2016/679/UE du 27 avril 2016, vous pouvez vous désinscrire :
+{{ UnsubscribeURL }}
 Vous pouvez aussi consulter la
 politique de confidentialité : https://alnah.me/confidentialite/
 
@@ -99,32 +188,32 @@ politique de confidentialité : https://alnah.me/confidentialite/
 
 ## Rationale
 
-- Origin of the address, in one sentence: a reader who does not remember
+- The footer says where the address comes from: a reader who does not remember
   subscribing is the main source of complaints.
-- The no-tracking promise, stated where it is true, in the same words as the
-  confirmation email. It is the one thing this newsletter does differently.
-- Retention, rights, sub-processors: they belong to the privacy page, which the
-  footer links to. Repeating them here makes the footer longer than the article
-  summary.
-- Unsubscribe before the legal links: the reader looking for it finds it first.
-- No bold on "Le FLE et la tech": the name is already in the sender, and emphasis
-  in a footer reads as a banner.
-- Copyright without a year: the file is not reissued to bump a date.
-- Centred, like the confirmation email: the footer is a closing block, not a
-  column of prose.
-- The campaign body is capped at 600px, like this footer, so both blocks share
-  one edge. The blog reads at 70ch, about 725px, but 600px holds roughly 71
-  characters at 18.56px, under the 80-character ceiling of WCAG 1.4.8, and
-  matches the width used by Grafana's email templates and by email practice in
-  general. A 725px column would overrun narrow reading panes.
+- It states the no-tracking promise in the same words as the confirmation email.
+- Retention, rights, and sub-processors are on the privacy page, which the footer
+  links to.
+- `désinscrire` comes before the legal links, where the reader looks for it.
+- The name is not bold: the sender already shows it. No copyright year: the file
+  is not reissued to bump a date.
+- The wordmark and its 1px separator match the confirmation email, and the footer
+  closes the message with the same rule.
+- No preheader line: the first line of the article is a better preview.
+- The button reuses the signup button: one filled shape across the site and its
+  emails.
+- 600px wide, as in the confirmation email: at 18.56px the line stays under the
+  80 characters of WCAG 1.4.8.
 
 ## To check in the admin
 
-1. `{{ UnsubscribeURL }}` resolves and points at `list.alnah.me`.
-2. The unsubscribe header setting is enabled, so one-click works from the mail
-   client.
-3. No `{{ TrackView }}` left in the template.
-4. Campaign link tracking disabled, so the footer link is not rewritten.
-5. Signed link expiry (`security.signed_links.ttl`, 120 days by default): an
+1. The default template is replaced, not extended: no 525px column, no Listmonk
+   greys, no `{{ TrackView }}` left in the template.
+2. `{{ UnsubscribeURL }}` resolves, and the unsubscribe header setting is
+   enabled, so one-click works from the mail client.
+3. Campaign link tracking disabled, so the footer link is not rewritten.
+4. Signed link expiry (`security.signed_links.ttl`, 120 days by default): an
    unsubscribe link in a year-old email may be refused.
-6. Plain-text alternative attached to the campaign, not only HTML.
+5. Plain-text alternative attached to the campaign, not only HTML, and the body
+   links to the article in prose so text readers keep a URL.
+6. Each campaign CTA points at the absolute canonical URL, trailing slash
+   included.

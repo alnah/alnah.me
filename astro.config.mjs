@@ -53,7 +53,7 @@ export default defineConfig({
   redirects,
   integrations: [
     sitemap({
-      // Empty category archives are noindex placeholders; the sitemap only
+      // Empty category archives are not generated; the sitemap only
       // lists URLs that are 200, canonical, and indexable.
       filter: (page) => !sitemapMetadata.emptyCategoryPaths.has(new URL(page).pathname),
       // Dates come from the content, never from the build.
