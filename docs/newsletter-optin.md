@@ -130,7 +130,7 @@ commit a personal address here: example values use `example.com`.
               <a href="https://alnah.me/confidentialite/" style="color:#6c757d;text-decoration:underline">Politique de confidentialité</a>
             </p>
             <p style="margin:0 0 8px">
-              Les réponses à ce message sont lues. Pour toute question :
+              Pour toute question :
               <a href="mailto:contact@alnah.me" style="color:#6c757d;text-decoration:underline">contact@alnah.me</a>
             </p>
             <p style="margin:0">
@@ -174,7 +174,7 @@ Le FLE et la tech
 
 --
 Politique de confidentialité : https://alnah.me/confidentialite/
-Les réponses à ce message sont lues. Pour toute question : contact@alnah.me
+Pour toute question : contact@alnah.me
 alnah.me
 ```
 
