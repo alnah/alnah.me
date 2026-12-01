@@ -44,7 +44,8 @@ test("campaign checks: long bodies warn", () => {
   const warnings = checkCampaign(payloadWith({ body: "mot ".repeat(320) }), slug);
 
   assert.equal(warnings.length, 1);
-  assert.match(warnings[0], /1200|1 200/);
+  assert.match(warnings[0], /body/);
+  assert.match(warnings[0], /1200/);
 });
 
 /** A clean payload passes with no warning at all. */
