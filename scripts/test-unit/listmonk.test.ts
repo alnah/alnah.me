@@ -6,6 +6,8 @@ import { createDraft, sendTest } from "../../src/lib/listmonk.ts";
 const baseUrl = "https://list.example.com/";
 const token = "test-token";
 const listUuid = "11111111-2222-4333-8444-555555555555";
+const otherList = { id: 3, uuid: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee" };
+const targetList = { id: 7, uuid: listUuid };
 
 const payload: CampaignPayload = {
   name: "cecrl — 6 nov. 2026",
@@ -54,10 +56,7 @@ test("listmonk: createDraft resolves the list and posts a markdown campaign", as
     {
       json: {
         data: {
-          results: [
-            { id: 3, uuid: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee" },
-            { id: 7, uuid: listUuid }
-          ]
+          results: [otherList, targetList]
         }
       }
     },
@@ -88,7 +87,7 @@ test("listmonk: createDraft resolves the list and posts a markdown campaign", as
 /** A missing list must fail before any campaign exists. */
 test("listmonk: an unknown list UUID stops before creating a campaign", async () => {
   const { fetch, requests } = stubFetch([
-    { json: { data: { results: [{ id: 3, uuid: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee" }] } } }
+    { json: { data: { results: [otherList] } } }
   ]);
 
   await assert.rejects(createDraft(payload, listUuid, { baseUrl, token, fetch }), /11111111-2222/);
@@ -98,7 +97,7 @@ test("listmonk: an unknown list UUID stops before creating a campaign", async ()
 /** HTTP failures must name the status, never a silent no-op. */
 test("listmonk: HTTP failures surface the status", async () => {
   const { fetch } = stubFetch([
-    { json: { data: { results: [{ id: 7, uuid: listUuid }] } } },
+    { json: { data: { results: [targetList] } } },
     { status: 500, json: { message: "server error" } }
   ]);
 

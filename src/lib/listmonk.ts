@@ -18,11 +18,11 @@ function endpoint(config: ListmonkConfig, path: string) {
  * One authenticated JSON call. Non-2xx responses throw with the status and a
  * short body excerpt: an API refusal must never look like a draft.
  */
-async function requestJson(
+async function requestJson<T>(
   config: ListmonkConfig,
   path: string,
   init: RequestInit
-): Promise<unknown> {
+): Promise<T> {
   const response = await config.fetch(endpoint(config, path), {
     ...init,
     headers: {
@@ -39,14 +39,14 @@ async function requestJson(
     );
   }
 
-  return response.json();
+  return (await response.json()) as T;
 }
 
 /** The API targets numeric list ids; the environment exposes the list UUID. */
 async function resolveListId(listUuid: string, config: ListmonkConfig): Promise<number> {
-  const body = (await requestJson(config, "/api/lists?minimal=true", {
+  const body = await requestJson<ListsResponse>(config, "/api/lists?minimal=true", {
     method: "GET"
-  })) as ListsResponse;
+  });
 
   const list = body.data.results.find((candidate) => candidate.uuid === listUuid);
 
@@ -65,7 +65,7 @@ export async function createDraft(
 ): Promise<number> {
   const listId = await resolveListId(listUuid, config);
 
-  const body = (await requestJson(config, "/api/campaigns", {
+  const body = await requestJson<CampaignResponse>(config, "/api/campaigns", {
     method: "POST",
     body: JSON.stringify({
       name: payload.name,
@@ -76,7 +76,7 @@ export async function createDraft(
       type: "regular",
       lists: [listId]
     })
-  })) as CampaignResponse;
+  });
 
   return body.data.id;
 }
