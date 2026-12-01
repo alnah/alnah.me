@@ -22,7 +22,7 @@ type RecordedRequest = {
 };
 
 /** Canned transport: records every call and replays queued JSON responses. */
-function stubFetch(responses: Array<{ status?: number; data: unknown }>) {
+function stubFetch(responses: Array<{ status?: number; json: unknown }>) {
   const requests: RecordedRequest[] = [];
 
   const fetchImpl = async (input: string | URL | Request, init?: RequestInit) => {
@@ -39,7 +39,7 @@ function stubFetch(responses: Array<{ status?: number; data: unknown }>) {
       return new Response("no response queued", { status: 500 });
     }
 
-    return new Response(JSON.stringify(response.data), {
+    return new Response(JSON.stringify(response.json), {
       status: response.status ?? 200,
       headers: { "content-type": "application/json" }
     });
@@ -52,14 +52,16 @@ function stubFetch(responses: Array<{ status?: number; data: unknown }>) {
 test("listmonk: createDraft resolves the list and posts a markdown campaign", async () => {
   const { fetch, requests } = stubFetch([
     {
-      data: {
-        results: [
-          { id: 3, uuid: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee" },
-          { id: 7, uuid: listUuid }
-        ]
+      json: {
+        data: {
+          results: [
+            { id: 3, uuid: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee" },
+            { id: 7, uuid: listUuid }
+          ]
+        }
       }
     },
-    { data: { id: 42 } }
+    { json: { data: { id: 42 } } }
   ]);
 
   const campaignId = await createDraft(payload, listUuid, { baseUrl, token, fetch });
@@ -86,7 +88,7 @@ test("listmonk: createDraft resolves the list and posts a markdown campaign", as
 /** A missing list must fail before any campaign exists. */
 test("listmonk: an unknown list UUID stops before creating a campaign", async () => {
   const { fetch, requests } = stubFetch([
-    { data: { results: [{ id: 3, uuid: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee" }] } }
+    { json: { data: { results: [{ id: 3, uuid: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee" }] } } }
   ]);
 
   await assert.rejects(createDraft(payload, listUuid, { baseUrl, token, fetch }), /11111111-2222/);
@@ -96,8 +98,8 @@ test("listmonk: an unknown list UUID stops before creating a campaign", async ()
 /** HTTP failures must name the status, never a silent no-op. */
 test("listmonk: HTTP failures surface the status", async () => {
   const { fetch } = stubFetch([
-    { data: { results: [{ id: 7, uuid: listUuid }] } },
-    { status: 500, data: { message: "server error" } }
+    { json: { data: { results: [{ id: 7, uuid: listUuid }] } } },
+    { status: 500, json: { message: "server error" } }
   ]);
 
   await assert.rejects(createDraft(payload, listUuid, { baseUrl, token, fetch }), /500/);
@@ -105,7 +107,7 @@ test("listmonk: HTTP failures surface the status", async () => {
 
 /** The test send goes to one explicit address, never to the whole list. */
 test("listmonk: sendTest targets one address", async () => {
-  const { fetch, requests } = stubFetch([{ data: { message: "ok" } }]);
+  const { fetch, requests } = stubFetch([{ json: { data: { message: "ok" } } }]);
 
   await sendTest(42, "test@example.com", { baseUrl, token, fetch });
 
