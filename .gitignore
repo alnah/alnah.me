@@ -2,6 +2,9 @@
 **/nocommit-*
 *.bak
 
+# Scratch docs: underscore prefix keeps them out of git
+docs/_*.md
+
 # Environment files
 .env
 .env.*
