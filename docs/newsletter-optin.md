@@ -121,7 +121,7 @@ address here.
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
              style="max-width:600px;margin-top:16px">
         <tr>
-          <td style="border-top:1px solid rgba(33,37,41,0.16);padding-top:18px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:1.5;color:#6c757d">
+          <td align="center" style="border-top:1px solid rgba(33,37,41,0.16);padding-top:18px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:1.5;color:#6c757d;text-align:center">
             <p style="margin:0 0 8px">
               <a href="https://alnah.me/confidentialite/" style="color:#6c757d;text-decoration:underline">Politique de confidentialité</a>
             </p>
