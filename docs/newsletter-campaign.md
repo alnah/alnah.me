@@ -47,6 +47,12 @@ Rules:
           <td class="nl-footer" align="center" style="font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:12px;line-height:1.5;color:#6c757d;text-align:center">
 
             <p style="margin:0 0 8px">
+              Pour toute question, ou si vous voulez m'écrire,
+              <a href="mailto:contact@alnah.me" style="color:#343a40;text-decoration:underline">contactez-moi</a>.
+              Tous les messages sont lus.
+            </p>
+
+            <p style="margin:0 0 8px">
               Vous recevez ce message parce que vous êtes inscrit. Aucune donnée
               d'ouverture ni de clic n'est enregistrée. Conformément à la loi
               «&nbsp;informatique et libertés&nbsp;» du 6 janvier 1978 modifiée et au
@@ -78,6 +84,9 @@ is enabled in the admin.
 
 ```
 --
+Pour toute question, ou si vous voulez m'écrire, contactez-moi :
+contact@alnah.me. Tous les messages sont lus.
+
 Vous recevez ce message parce que vous êtes inscrit. Aucune donnée
 d'ouverture ni de clic n'est enregistrée. Conformément à la loi
 « informatique et libertés » du 6 janvier 1978 modifiée et au Règlement
