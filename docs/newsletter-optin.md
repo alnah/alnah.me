@@ -19,6 +19,10 @@ Constraints carried over from the newsletter policy:
 Two values depend on the instance and must be checked before the first send:
 `{{ .Subscriber.Email }}` and `{{ .OptinURL }}`.
 
+All addresses and URLs in this file are placeholders. Replace `contact@example.com`
+with the real contact address when pasting into Listmonk; never commit a personal
+address here.
+
 ## HTML
 
 ```html
@@ -27,11 +31,15 @@ Two values depend on the instance and must be checked before the first send:
 </div>
 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
-       style="background:#f8f9fa;padding:32px 16px">
+       style="background:#f8f9fa">
   <tr>
-    <td align="center">
+    <td align="center" style="padding:32px 16px">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
-             style="max-width:600px;background:#ffffff;border-radius:12px;padding:48px 40px">
+             style="max-width:600px;background:#ffffff;border-radius:12px">
+        <tr>
+          <td style="padding:40px 24px">
+
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 
         <tr>
           <td align="center" style="padding-bottom:36px;font-family:Georgia,'Times New Roman',serif;font-size:24px;line-height:1.3;color:#212529">
@@ -56,7 +64,7 @@ Two values depend on the instance and must be checked before the first send:
         <tr>
           <td align="center" style="padding-bottom:32px">
             <a href="{{ .OptinURL }}"
-               style="display:inline-block;padding:16px 32px;background:#212529;color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:17px;font-weight:600;text-decoration:none;border-radius:6px">
+               style="display:inline-block;padding:15px 22px;background:#212529;color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;font-weight:600;text-decoration:none;border-radius:6px">
               Confirmer mon adresse
             </a>
           </td>
@@ -89,7 +97,7 @@ Two values depend on the instance and must be checked before the first send:
         </tr>
 
         <tr>
-          <td style="padding-bottom:6px;font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.65;color:#212529">
+          <td style="padding-bottom:18px;font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.65;color:#212529">
             Vous recevrez un courriel à chaque nouvel article, environ deux fois
             par mois. Aucune donnée d'ouverture ni de clic n'est enregistrée, et
             votre adresse n'est ni vendue ni transmise.
@@ -111,6 +119,10 @@ Two values depend on the instance and must be checked before the first send:
 
       </table>
 
+          </td>
+        </tr>
+      </table>
+
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
              style="max-width:600px;margin-top:24px">
         <tr>
@@ -120,7 +132,7 @@ Two values depend on the instance and must be checked before the first send:
             </p>
             <p style="margin:0 0 10px">
               Les réponses à ce message sont lues. Pour toute question :
-              <a href="mailto:contact@alnah.me" style="color:#6c757d">contact@alnah.me</a>
+              <a href="mailto:contact@example.com" style="color:#6c757d">contact@example.com</a>
             </p>
             <p style="margin:0">
               alnah.me
@@ -163,7 +175,7 @@ Le FLE et la tech
 
 --
 Politique de confidentialité : https://alnah.me/confidentialite/
-Les réponses à ce message sont lues. Pour toute question : contact@alnah.me
+Les réponses à ce message sont lues. Pour toute question : contact@example.com
 alnah.me
 ```
 
