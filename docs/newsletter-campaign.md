@@ -50,9 +50,8 @@ Rules:
               Vous recevez ce message parce que vous êtes inscrit. Aucune donnée
               d'ouverture ni de clic n'est enregistrée. Conformément à la loi
               «&nbsp;informatique et libertés&nbsp;» du 6 janvier 1978 modifiée et au
-              Règlement européen n°&nbsp;2016/679/UE du 27 avril 2016, vous pouvez vous
-              désinscrire à
-              <a href="{{ UnsubscribeURL }}" style="color:#343a40;text-decoration:underline;white-space:nowrap">ce lien</a>.
+              Règlement européen n°&nbsp;2016/679/UE du 27 avril 2016, vous pouvez
+              <a href="{{ UnsubscribeURL }}" style="color:#343a40;text-decoration:underline;white-space:nowrap">vous désinscrire</a>.
               Vous pouvez aussi consulter la
               <a href="https://alnah.me/confidentialite/" style="color:#343a40;text-decoration:underline">politique de confidentialité</a>.
             </p>
@@ -82,8 +81,8 @@ is enabled in the admin.
 Vous recevez ce message parce que vous êtes inscrit. Aucune donnée
 d'ouverture ni de clic n'est enregistrée. Conformément à la loi
 « informatique et libertés » du 6 janvier 1978 modifiée et au Règlement
-européen n° 2016/679/UE du 27 avril 2016, vous pouvez vous désinscrire à
-ce lien. Vous pouvez aussi consulter la
+européen n° 2016/679/UE du 27 avril 2016, vous pouvez vous désinscrire.
+Vous pouvez aussi consulter la
 politique de confidentialité : https://alnah.me/confidentialite/
 
 © Alexis Nahan • www.alnah.me
