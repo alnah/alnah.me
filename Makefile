@@ -38,7 +38,7 @@ doctor: ## Check that local tooling matches the project baseline
 	@$(USE_PROJECT_NODE) command -v $(NODE) >/dev/null || { echo "Node is not available."; exit 1; }
 	@$(USE_PROJECT_NODE) $(NODE) -e 'const fs = require("node:fs"); const minimum = JSON.parse(fs.readFileSync("package.json", "utf8")).engines.node.replace(/^>=/, ""); const req = minimum.split(".").map(Number); const [major, minor, patch] = process.versions.node.split(".").map(Number); const ok = major > req[0] || (major === req[0] && (minor > req[1] || (minor === req[1] && patch >= req[2]))); if (!ok) { console.error(`Node $${process.versions.node} is too old. Need >= $${minimum}.`); process.exit(1); }'
 	@$(USE_PROJECT_NODE) $(NPM) --version >/dev/null
-	@$(USE_PROJECT_NODE) printf "node=%s npm=%s\n" "$$($(NODE) --version)" "$$($(NPM) --version)"
+	@$(USE_PROJECT_NODE) printf "node=%s npm=%s\n" "$$($(NODE) --version)" "$$($(NPM) --version)" >&2
 
 install: doctor ## Install dependencies reproducibly
 	@$(USE_PROJECT_NODE) $(NPM) ci
@@ -77,7 +77,7 @@ test-unit: doctor ## Run pure helper checks without rebuilding the site
 
 newsletter: doctor ## Create a Listmonk draft from a post (SLUG=..., DRY=1 for stdout)
 	@[ -n "$(SLUG)" ] || { echo "Set SLUG, e.g. make newsletter SLUG=cecrl DRY=1"; exit 1; }
-	@$(USE_PROJECT_NODE) $(NODE) scripts/draft-campaign.ts --slug $(SLUG) $(if $(DRY),--dry-run)
+	@$(USE_PROJECT_NODE) $(NODE) scripts/draft-campaign.ts --slug "$(SLUG)" $(if $(DRY),--dry-run)
 
 test-domain: doctor ## Run domain invariant checks without rebuilding the site
 	@$(USE_PROJECT_NODE) $(NPM) run test:domain

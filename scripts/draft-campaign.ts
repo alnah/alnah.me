@@ -1,5 +1,5 @@
 import path from "node:path";
-import { buildCampaignPayload } from "../src/lib/campaign-body.ts";
+import { buildCampaignPayload, type CampaignPayload } from "../src/lib/campaign-body.ts";
 import { checkCampaign } from "../src/lib/campaign-checks.ts";
 import { getMarkdownEntries, type MarkdownPostEntry } from "../src/lib/post-files.ts";
 
@@ -38,20 +38,18 @@ if (!slug) {
 
 const entry = findEntry(await getMarkdownEntries(contentRoot), slug);
 
-let payload;
+let payload: CampaignPayload;
+let warnings: string[];
 
 try {
   payload = buildCampaignPayload(entry);
+  warnings = checkCampaign(payload, slug);
 } catch (error) {
   exitWithError(error);
 }
 
-try {
-  for (const warning of checkCampaign(payload, slug)) {
-    console.warn(warning);
-  }
-} catch (error) {
-  exitWithError(error);
+for (const warning of warnings) {
+  console.warn(warning);
 }
 
 if (!dryRun) {
