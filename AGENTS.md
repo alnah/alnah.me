@@ -150,7 +150,7 @@ tags:
 Content in Markdown format...
 ```
 
-Optional fields: `lastmod`, `aliases`, `publishDate`, `expiryDate`.
+Optional fields: `lastmod`, `aliases`, `publishDate`, `expiryDate`, `newsletter`.
 Category: required; one of `construire`, `outiller`, `enseigner`, `travailler`, `penser` (`src/lib/content/taxonomy.ts`).
 Tags: required; at least one.
 
