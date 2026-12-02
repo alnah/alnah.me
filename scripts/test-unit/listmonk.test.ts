@@ -127,7 +127,7 @@ test("listmonk: HTTP failures surface the status", async () => {
 test("listmonk: sendTest posts the campaign fields to one address", async () => {
   const { fetch, requests } = stubFetch([{ json: { data: true } }]);
 
-  await sendTest({ campaignId: 42, listId: 7 }, payload, recipient, { baseUrl, token, fetch });
+  await sendTest(payload, { campaignId: 42, listId: 7 }, recipient, { baseUrl, token, fetch });
 
   assert.equal(requests[0].url, "https://list.example.com/api/campaigns/42/test");
   assert.equal(requests[0].method, "POST");

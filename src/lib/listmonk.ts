@@ -87,8 +87,9 @@ async function findDraftId(name: string, config: ListmonkConfig): Promise<number
     method: "GET"
   });
 
-  return body.data.results.find((candidate) => candidate.name === name && candidate.status === "draft")
-    ?.id;
+  return body.data.results.find(
+    (candidate) => candidate.name === name && candidate.status === "draft"
+  )?.id;
 }
 
 /** Create or refresh the draft. The campaign stays unsent: a human presses Send. */
@@ -117,8 +118,8 @@ export async function createDraft(
  * the stored draft, so every campaign field travels with it.
  */
 export async function sendTest(
-  draft: CampaignDraft,
   payload: CampaignPayload,
+  draft: CampaignDraft,
   to: string,
   config: ListmonkConfig
 ): Promise<void> {
