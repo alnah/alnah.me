@@ -8,12 +8,23 @@ const token = "test-token";
 const listUuid = "11111111-2222-4333-8444-555555555555";
 const otherList = { id: 3, uuid: "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee" };
 const targetList = { id: 7, uuid: listUuid };
+const recipient = "test@example.com";
 
 const payload: CampaignPayload = {
   name: "cecrl — 6 nov. 2026",
   subject: "Le FLE et la tech — Cadrer une séquence avec le CECRL",
   body: "## Bonjour\n\nLisez le billet.",
   altBody: "Bonjour Lisez le billet."
+};
+
+const campaignBody = {
+  name: payload.name,
+  subject: payload.subject,
+  body: payload.body,
+  altbody: payload.altBody,
+  content_type: "markdown",
+  type: "regular",
+  lists: [7]
 };
 
 type RecordedRequest = {
@@ -51,44 +62,51 @@ function stubFetch(responses: Array<{ status?: number; json: unknown }>) {
 }
 
 /** The list UUID is what the environment exposes; the API wants the numeric id. */
-test("listmonk: createDraft resolves the list and posts a markdown campaign", async () => {
+test("listmonk: createDraft resolves the list and creates a markdown campaign", async () => {
   const { fetch, requests } = stubFetch([
-    {
-      json: {
-        data: {
-          results: [otherList, targetList]
-        }
-      }
-    },
+    { json: { data: { results: [otherList, targetList] } } },
+    { json: { data: { results: [] } } },
     { json: { data: { id: 42 } } }
   ]);
 
-  const campaignId = await createDraft(payload, listUuid, { baseUrl, token, fetch });
+  const draft = await createDraft(payload, listUuid, { baseUrl, token, fetch });
 
-  assert.equal(campaignId, 42);
-  assert.equal(requests.length, 2);
+  assert.deepEqual(draft, { campaignId: 42, listId: 7 });
+  assert.equal(requests.length, 3);
   assert.equal(requests[0].url, "https://list.example.com/api/lists?minimal=true");
-  assert.equal(requests[0].method, "GET");
   assert.equal(requests[0].authorization, "token test-token");
-  assert.equal(requests[1].url, "https://list.example.com/api/campaigns");
-  assert.equal(requests[1].method, "POST");
-  assert.equal(requests[1].authorization, "token test-token");
-  assert.deepEqual(requests[1].body, {
-    name: payload.name,
-    subject: payload.subject,
-    body: payload.body,
-    altbody: payload.altBody,
-    content_type: "markdown",
-    type: "regular",
-    lists: [7]
-  });
+
+  const searchUrl = new URL(requests[1].url);
+  assert.equal(searchUrl.pathname, "/api/campaigns");
+  assert.equal(searchUrl.searchParams.get("status"), "draft");
+  assert.equal(searchUrl.searchParams.get("query"), payload.name);
+
+  assert.equal(requests[2].url, "https://list.example.com/api/campaigns");
+  assert.equal(requests[2].method, "POST");
+  assert.equal(requests[2].authorization, "token test-token");
+  assert.deepEqual(requests[2].body, campaignBody);
+});
+
+/** Running the command twice updates the same draft instead of duplicating it. */
+test("listmonk: createDraft updates an existing draft with the same name", async () => {
+  const { fetch, requests } = stubFetch([
+    { json: { data: { results: [targetList] } } },
+    { json: { data: { results: [{ id: 9, name: payload.name, status: "draft" }] } } },
+    { json: { data: { id: 9 } } }
+  ]);
+
+  const draft = await createDraft(payload, listUuid, { baseUrl, token, fetch });
+
+  assert.deepEqual(draft, { campaignId: 9, listId: 7 });
+  assert.equal(requests.length, 3);
+  assert.equal(requests[2].url, "https://list.example.com/api/campaigns/9");
+  assert.equal(requests[2].method, "PUT");
+  assert.deepEqual(requests[2].body, campaignBody);
 });
 
 /** A missing list must fail before any campaign exists. */
 test("listmonk: an unknown list UUID stops before creating a campaign", async () => {
-  const { fetch, requests } = stubFetch([
-    { json: { data: { results: [otherList] } } }
-  ]);
+  const { fetch, requests } = stubFetch([{ json: { data: { results: [otherList] } } }]);
 
   await assert.rejects(createDraft(payload, listUuid, { baseUrl, token, fetch }), /11111111-2222/);
   assert.equal(requests.length, 1);
@@ -98,22 +116,23 @@ test("listmonk: an unknown list UUID stops before creating a campaign", async ()
 test("listmonk: HTTP failures surface the status", async () => {
   const { fetch } = stubFetch([
     { json: { data: { results: [targetList] } } },
+    { json: { data: { results: [] } } },
     { status: 500, json: { message: "server error" } }
   ]);
 
   await assert.rejects(createDraft(payload, listUuid, { baseUrl, token, fetch }), /500/);
 });
 
-/** The test send goes to one explicit address, never to the whole list. */
-test("listmonk: sendTest targets one address", async () => {
-  const { fetch, requests } = stubFetch([{ json: { data: { message: "ok" } } }]);
+/** The test send carries the whole campaign: the API ignores the stored draft. */
+test("listmonk: sendTest posts the campaign fields to one address", async () => {
+  const { fetch, requests } = stubFetch([{ json: { data: true } }]);
 
-  await sendTest(42, "test@example.com", { baseUrl, token, fetch });
+  await sendTest({ campaignId: 42, listId: 7 }, payload, recipient, { baseUrl, token, fetch });
 
   assert.equal(requests[0].url, "https://list.example.com/api/campaigns/42/test");
   assert.equal(requests[0].method, "POST");
   assert.equal(requests[0].authorization, "token test-token");
-  assert.deepEqual(requests[0].body, { subscribers: ["test@example.com"] });
+  assert.deepEqual(requests[0].body, { ...campaignBody, subscribers: [recipient] });
 });
 
 /** Only a human presses Send: the module must expose no status endpoint. */
