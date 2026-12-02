@@ -6,7 +6,7 @@ Confirmation email sent by Listmonk when someone subscribes. It is the
 the admin: serving this version means shipping the file in the Listmonk build,
 with `subscriber-optin.txt` for the plain-text part.
 
-Design: white page, Fira Sans body, centred wordmark, compact button, plain-text
+Design: white page, Fira Sans body, centred wordmark, prominent button, plain-text
 fallback URL. Colours and spacing follow the site.
 
 Constraints carried over from the newsletter policy:
@@ -73,7 +73,7 @@ commit a personal address here: example values use `example.com`.
               <tr>
                 <td align="center" style="padding-bottom:30px">
                   <a href="{{ .OptinURL }}"
-                     style="display:inline-block;padding:13px 24px;background:#343a40;color:#ffffff;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:14px;font-weight:400;line-height:1;text-decoration:none;border-radius:16px">
+                     style="display:inline-block;padding:19px 34px;background:#343a40;color:#ffffff;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:20px;font-weight:700;line-height:1;text-decoration:none;border-radius:999px">
                     Confirmer mon adresse
                   </a>
                 </td>
@@ -91,7 +91,7 @@ commit a personal address here: example values use `example.com`.
                          style="background:#f8f9fa;border-radius:6px">
                     <tr>
                       <td align="center" style="padding:12px 14px;font-family:'IBM Plex Mono',SFMono-Regular,Menlo,monospace;font-size:13.44px;line-height:1.6;color:#495057;word-break:break-all">
-                        <a href="{{ .OptinURL }}" style="color:#343a40;text-decoration:underline">{{ .OptinURL }}</a>
+                        <a href="{{ .OptinURL }}" style="color:#343a40;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px">{{ .OptinURL }}</a>
                       </td>
                     </tr>
                   </table>
@@ -122,7 +122,7 @@ commit a personal address here: example values use `example.com`.
               <tr>
                 <td class="ol-copy" style="font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.7;color:#212529">
                   Alexis Nahan<br>
-                  Le FLE et la tech
+                  <a href="https://alnah.me/" style="color:#343a40;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px">www.alnah.me</a>
                 </td>
               </tr>
 
@@ -138,11 +138,11 @@ commit a personal address here: example values use `example.com`.
           <td class="ol-footer" align="center" style="border-top:1px solid rgba(33,37,41,0.16);padding-top:18px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:12px;line-height:1.5;color:#6c757d;text-align:center">
             <p style="margin:0 0 8px">
               Vous pouvez consulter la
-              <a href="https://alnah.me/confidentialite/" style="color:#6c757d;text-decoration:underline">politique de confidentialité</a>.
+              <a href="https://alnah.me/confidentialite/" style="color:#6c757d;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px">politique de confidentialité</a>.
             </p>
             <p style="margin:0 0 8px">
               Pour toute question,
-              <a href="mailto:contact@alnah.me" style="color:#6c757d;text-decoration:underline">contactez-moi</a>.
+              <a href="mailto:contact@alnah.me" style="color:#6c757d;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px">contactez-moi</a>.
             </p>
             <p style="margin:0">
               © Alexis Nahan &bull; www.alnah.me
@@ -181,7 +181,7 @@ Je respecte vos données privées.
 Merci pour votre inscription.
 
 Alexis Nahan
-Le FLE et la tech
+www.alnah.me
 
 --
 Vous pouvez consulter la politique de confidentialité :
@@ -198,8 +198,9 @@ Pour toute question, contactez-moi : contact@alnah.me
 - Greys are pure neutral (`#212529`, `#495057`, `#6c757d`, `#343a40`): the tokens
   in `src/styles/tokens.css` carry a slight blue cast that reads as a tinted
   email against a white page.
-- The button reuses `.signup-button` in
-  `src/components/NewsletterSignup.astro`: `#343a40` fill, 16px radius.
+- The button uses `--color-link` (`#343a40`) and `--radius-pill` (`999px`),
+  with a 700 label at 20px. Values are literal: email clients do not resolve CSS
+  custom properties in inline styles.
 - Lowercase labels, no letter spacing: the site labels are lowercase and muted.
 - Light theme only: the site is read on a white page.
 - Fallback fonts Helvetica or Arial: most mail clients do not have Fira Sans.

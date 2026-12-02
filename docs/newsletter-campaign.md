@@ -24,7 +24,8 @@ which caps the column at 525px, uses Listmonk's greys, and ends with
 `{{ TrackView }}`. The wordmark block is the one from
 `docs/newsletter-optin.md`: 30px, weight 700, normal case, centred. The content
 slot holds the Markdown body rendered by Listmonk. That HTML has no classes, so
-its typography is set on `.nl-body` in the `<style>` block.
+its typography is set on `.nl-body` in the `<style>` block. The signature sits
+below the content slot, above the footer.
 
 ```html
 <!doctype html>
@@ -34,8 +35,9 @@ its typography is set on `.nl-body` in the `<style>` block.
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ .Campaign.Subject }}</title>
     <style>
-      .nl-body a { color: #343a40; text-decoration: underline; }
+      .nl-body a { color: #343a40; text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
       .nl-body p, .nl-body ul, .nl-body ol { margin: 0 0 18px; }
+      .nl-body > :last-child { margin-bottom: 0; }
       .nl-body h2, .nl-body h3 { margin: 26px 0 12px; font-size: 20px; line-height: 1.3; }
       @media (min-width: 481px) {
         .nl-body { font-size: 18.56px !important; line-height: 1.75 !important; }
@@ -51,6 +53,11 @@ its typography is set on `.nl-body` in the `<style>` block.
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
                  style="max-width:600px">
             <tr>
+              <td align="right" style="padding-bottom:10px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:12px;line-height:1.5;color:#6c757d">
+                <a href="{{ MessageURL }}" style="color:#6c757d;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px">Voir dans le navigateur</a>
+              </td>
+            </tr>
+            <tr>
               <td align="center" style="padding-bottom:24px;border-bottom:1px solid rgba(33,37,41,0.16);font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-0.01em;color:#212529">
                 Le FLE et la tech
               </td>
@@ -58,6 +65,12 @@ its typography is set on `.nl-body` in the `<style>` block.
             <tr>
               <td class="nl-body" style="padding-top:26px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.7;color:#212529">
                 {{ template "content" . }}
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:34px 0;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.7;color:#212529">
+                Alexis Nahan<br>
+                <a href="https://alnah.me/" style="color:#343a40;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px">www.alnah.me</a>
               </td>
             </tr>
           </table>
@@ -74,18 +87,19 @@ the 600px edge.
 
 ## Call to action, HTML
 
-Append inside the post's `newsletter` block scalar, after the body. Every line
-keeps the two-space indentation of the block: a line starting at column zero ends
-the YAML value. The button copies the confirmation email: `#343a40` on white,
-13px/24px padding, 16px radius, 14px label. The Markdown body is rendered with
-raw HTML enabled (`models/common.go:118-121`), so the block survives.
+The script appends the button after the post body. Writers never paste it. The
+background is `--color-link` (`#343a40`), the radius `--radius-pill` (`999px`),
+the label 700 at 20px, above the 18.56px body, scaled with the padding. Values are written literally because email clients do not
+resolve CSS custom properties in inline styles. Its URL is the canonical article
+URL, derived from the slug. The Markdown renderer keeps raw HTML
+(`models/common.go:118-121`).
 
 ```html
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
   <tr>
-    <td align="center" style="padding:6px 0 30px">
+    <td align="center" style="padding:6px 0 0">
       <a href="https://alnah.me/articles/<slug>/"
-         style="display:inline-block;padding:13px 24px;background:#343a40;color:#ffffff;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:14px;font-weight:400;line-height:1;text-decoration:none;border-radius:16px">
+         style="display:inline-block;padding:19px 34px;background:#343a40;color:#ffffff;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:20px;font-weight:700;line-height:1;text-decoration:none;border-radius:999px">
         Lire l'article
       </a>
     </td>
@@ -93,15 +107,15 @@ raw HTML enabled (`models/common.go:118-121`), so the block survives.
 </table>
 ```
 
-Limits:
+Plain-text alternative, appended to the converted body. The signature and the
+footer follow, because no template applies to the text part:
 
-- the URL is absolute and canonical, trailing slash included. It is written by
-  hand: nothing derives it from the slug;
-- the plain-text alternative is built from the Markdown body with
-  `markdownToPlainText`, which drops tags: it keeps the label `Lire l'article`
-  and loses the URL. A body that only points to the article through this button
-  leaves text readers without a link, so the body also links to the article in
-  prose.
+```
+Lire l'article : https://alnah.me/articles/<slug>/
+
+Alexis Nahan
+www.alnah.me
+```
 
 ## Subject pattern
 
@@ -136,7 +150,7 @@ Rules:
 
             <p style="margin:0 0 8px">
               Pour toute question, ou si vous voulez m'écrire,
-              <a href="mailto:contact@alnah.me" style="color:#343a40;text-decoration:underline">contactez-moi</a>.
+              <a href="mailto:contact@alnah.me" style="color:#343a40;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px">contactez-moi</a>.
               Tous les messages sont lus.
             </p>
 
@@ -144,10 +158,10 @@ Rules:
               Vous recevez ce message parce que vous êtes inscrit. Aucune donnée
               d'ouverture ni de clic n'est enregistrée. Conformément à la loi
               «&nbsp;informatique et libertés&nbsp;» du 6 janvier 1978 modifiée et au
-              Règlement européen n°&nbsp;2016/679/UE du 27 avril 2016, vous pouvez
-              <a href="{{ UnsubscribeURL }}" style="color:#343a40;text-decoration:underline;white-space:nowrap">désinscrire</a>.
+              Règlement européen n°&nbsp;2016/679/UE du 27 avril 2016, vous pouvez vous
+              <a href="{{ UnsubscribeURL }}" style="color:#343a40;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;white-space:nowrap">désinscrire</a>.
               Vous pouvez aussi consulter la
-              <a href="https://alnah.me/confidentialite/" style="color:#343a40;text-decoration:underline">politique de confidentialité</a>.
+              <a href="https://alnah.me/confidentialite/" style="color:#343a40;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px">politique de confidentialité</a>.
             </p>
 
             <p style="margin:0">
