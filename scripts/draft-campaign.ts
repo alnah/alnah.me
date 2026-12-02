@@ -1,6 +1,7 @@
 import path from "node:path";
 import { buildCampaignPayload, type CampaignPayload } from "../src/lib/campaign-body.ts";
 import { checkCampaign } from "../src/lib/campaign-checks.ts";
+import { createDraft, sendTest, type ListmonkConfig } from "../src/lib/listmonk.ts";
 import { getMarkdownEntries, type MarkdownPostEntry } from "../src/lib/post-files.ts";
 
 const contentRoot = path.join(process.cwd(), "src/content/posts");
@@ -29,6 +30,29 @@ function findEntry(entries: MarkdownPostEntry[], slug: string) {
   return entry;
 }
 
+/** Secrets come from the environment only: never from arguments, never from the repo. */
+function readListmonkSettings() {
+  const baseUrl = process.env.LISTMONK_URL?.trim();
+  const token = process.env.LISTMONK_TOKEN?.trim();
+  const listUuid = process.env.LIST_UUID?.trim();
+  const testTo = process.env.LISTMONK_TEST_TO?.trim();
+
+  const missing = [
+    ["LISTMONK_URL", baseUrl],
+    ["LISTMONK_TOKEN", token],
+    ["LIST_UUID", listUuid],
+    ["LISTMONK_TEST_TO", testTo]
+  ]
+    .filter(([, value]) => !value)
+    .map(([name]) => name);
+
+  if (!baseUrl || !token || !listUuid || !testTo) {
+    exitWithError(new Error(`missing environment variables: ${missing.join(", ")}`));
+  }
+
+  return { baseUrl, token, listUuid, testTo };
+}
+
 const { slug, dryRun } = readArguments(process.argv.slice(2));
 
 if (!slug) {
@@ -52,8 +76,22 @@ for (const warning of warnings) {
   console.warn(warning);
 }
 
-if (!dryRun) {
-  exitWithError(new Error("pushing to Listmonk is not implemented yet, use DRY=1"));
+if (dryRun) {
+  process.stdout.write(`${payload.body}\n`);
+  process.exit(0);
 }
 
-process.stdout.write(`${payload.body}\n`);
+const settings = readListmonkSettings();
+const config: ListmonkConfig = {
+  baseUrl: settings.baseUrl,
+  token: settings.token,
+  fetch: globalThis.fetch
+};
+
+try {
+  const draft = await createDraft(payload, settings.listUuid, config);
+  await sendTest(payload, draft, settings.testTo, config);
+  console.error(`newsletter: draft ${draft.campaignId} ready, test sent to ${settings.testTo}`);
+} catch (error) {
+  exitWithError(error);
+}

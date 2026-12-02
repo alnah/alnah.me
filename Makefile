@@ -77,7 +77,7 @@ test-unit: doctor ## Run pure helper checks without rebuilding the site
 
 newsletter: doctor ## Create a Listmonk draft from a post (SLUG=..., DRY=1 for stdout)
 	@[ -n "$(SLUG)" ] || { echo "Set SLUG, e.g. make newsletter SLUG=cecrl DRY=1"; exit 1; }
-	@$(USE_PROJECT_NODE) $(NODE) scripts/draft-campaign.ts --slug "$(SLUG)" $(if $(DRY),--dry-run)
+	@$(USE_PROJECT_NODE) $(NODE) --env-file-if-exists=.env scripts/draft-campaign.ts --slug "$(SLUG)" $(if $(DRY),--dry-run)
 
 test-domain: doctor ## Run domain invariant checks without rebuilding the site
 	@$(USE_PROJECT_NODE) $(NPM) run test:domain
