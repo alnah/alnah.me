@@ -17,11 +17,14 @@ const SEPARATOR = " — ";
 
 const CALL_TO_ACTION_LABEL = "Lire l'article";
 
+// Display host shared by the signature and the copyright.
+const SITE_HOST = "www.alnah.me";
+
 // No template applies to the text part: the HTML signature and footer live in
 // the Listmonk template, so the plain-text alternative carries its own copies.
-const TEXT_SIGNATURE = `${SITE.author.name}\nwww.alnah.me`;
+const PLAIN_TEXT_SIGNATURE = `${SITE.author.name}\n${SITE_HOST}`;
 
-const TEXT_FOOTER = `--
+const PLAIN_TEXT_FOOTER = `--
 Pour toute question, ou si vous voulez m'écrire, contactez-moi :
 ${SITE.author.email}. Tous les messages sont lus.
 
@@ -33,7 +36,7 @@ européen n° 2016/679/UE du 27 avril 2016, vous pouvez vous désinscrire :
 Vous pouvez aussi consulter la
 politique de confidentialité : ${absoluteUrl(NEWSLETTER.privacyHref)}
 
-© ${SITE.author.name} • www.alnah.me`;
+© ${SITE.author.name} • ${SITE_HOST}`;
 
 /** Filled call to action appended to the Markdown body: Listmonk keeps raw HTML. */
 function renderCallToAction(articleUrl: string) {
@@ -54,14 +57,14 @@ export function campaignSubject(entry: MarkdownPostEntry): string {
 }
 
 /**
- * Build the Listmonk campaign fields from a post. The Markdown body is kept as
+ * Build the Listmonk campaign fields from a post. The Markdown prose is kept as
  * written, then the call to action is appended: Listmonk renders both. The text
  * alternative converts the prose only, so the button label appears only once.
  */
 export function buildCampaignPayload(entry: MarkdownPostEntry): CampaignPayload {
-  const body = entry.postData.newsletter;
+  const prose = entry.postData.newsletter;
 
-  if (!body) {
+  if (!prose) {
     throw new Error(
       `Post "${entry.slug}" has no newsletter body: add the "newsletter" frontmatter field`
     );
@@ -72,12 +75,12 @@ export function buildCampaignPayload(entry: MarkdownPostEntry): CampaignPayload 
   return {
     name: `${entry.slug}${SEPARATOR}${formatDate(entry.postData.date)}`,
     subject: campaignSubject(entry),
-    body: `${body}\n\n${renderCallToAction(articleUrl)}`,
+    body: `${prose}\n\n${renderCallToAction(articleUrl)}`,
     altBody: [
-      markdownToPlainText(body),
+      markdownToPlainText(prose),
       `${CALL_TO_ACTION_LABEL} : ${articleUrl}`,
-      TEXT_SIGNATURE,
-      TEXT_FOOTER
+      PLAIN_TEXT_SIGNATURE,
+      PLAIN_TEXT_FOOTER
     ].join("\n\n")
   };
 }
