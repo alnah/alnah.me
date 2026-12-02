@@ -24,6 +24,7 @@ const campaignBody = {
   altbody: payload.altBody,
   content_type: "markdown",
   type: "regular",
+  messenger: "email",
   lists: [7]
 };
 
