@@ -125,7 +125,8 @@ www.alnah.me
 
 Rules:
 
-- no newsletter name: the sender already carries it, so the subject stays free;
+- no newsletter name and no sender name: the From field already shows the
+  author, so the subject stays free;
 - no promotional prefix, no emoji, no "urgence";
 - the subject is the article title, unchanged. Keep titles short: nothing
   truncates the subject.
