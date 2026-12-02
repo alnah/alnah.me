@@ -52,10 +52,6 @@ function renderCallToAction(articleUrl: string) {
 </table>`;
 }
 
-export function campaignSubject(entry: MarkdownPostEntry): string {
-  return `${SITE.title}${SEPARATOR}${entry.postData.title}`;
-}
-
 /**
  * Build the Listmonk campaign fields from a post. The Markdown prose is kept as
  * written, then the call to action is appended: Listmonk renders both. The text
@@ -74,7 +70,7 @@ export function buildCampaignPayload(entry: MarkdownPostEntry): CampaignPayload 
 
   return {
     name: `${entry.slug}${SEPARATOR}${formatDate(entry.postData.date)}`,
-    subject: campaignSubject(entry),
+    subject: entry.postData.title,
     body: `${prose}\n\n${renderCallToAction(articleUrl)}`,
     altBody: [
       markdownToPlainText(prose),

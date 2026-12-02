@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { SITE } from "../../src/config/site.ts";
-import { buildCampaignPayload, campaignSubject } from "../../src/lib/campaign-body.ts";
+import { buildCampaignPayload } from "../../src/lib/campaign-body.ts";
 import { formatDate } from "../../src/lib/content/format.ts";
 import type { MarkdownPostEntry } from "../../src/lib/post-files.ts";
 
@@ -28,10 +27,12 @@ const entry: MarkdownPostEntry = {
   }
 };
 
-/** Subject and campaign name follow the documented campaign template. */
+/** The subject is the article title; the campaign name keeps the post metadata. */
 test("campaign body: subject and name", () => {
-  assert.equal(campaignSubject(entry), `${SITE.title} — ${entry.postData.title}`);
-  assert.equal(buildCampaignPayload(entry).name, `${entry.slug} — ${formatDate(entry.postData.date)}`);
+  const payload = buildCampaignPayload(entry);
+
+  assert.equal(payload.subject, entry.postData.title);
+  assert.equal(payload.name, `${entry.slug} — ${formatDate(entry.postData.date)}`);
 });
 
 const articleUrl = "https://alnah.me/articles/cecrl/";

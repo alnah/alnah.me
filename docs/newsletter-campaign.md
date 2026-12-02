@@ -120,15 +120,15 @@ www.alnah.me
 ## Subject pattern
 
 ```
-Le FLE et la tech — <titre de l'article>
+<titre de l'article>
 ```
 
 Rules:
 
-- the newsletter name comes first, so the message is identifiable in an inbox;
+- no newsletter name: the sender already carries it, so the subject stays free;
 - no promotional prefix, no emoji, no "urgence";
-- the rest of the subject is the article title, unchanged. Keep titles short:
-  nothing truncates the subject.
+- the subject is the article title, unchanged. Keep titles short: nothing
+  truncates the subject.
 
 ## Footer, HTML
 

@@ -10,7 +10,7 @@ const cleanBody = "## Bonjour\n\nLisez [le billet](https://alnah.me/articles/cec
 function payloadWith(overrides: Partial<CampaignPayload> = {}): CampaignPayload {
   return {
     name: `cecrl — 6 nov. 2026`,
-    subject: "Le FLE et la tech — Cadrer une séquence avec le CECRL",
+    subject: "Cadrer une séquence avec le CECRL",
     body: cleanBody,
     altBody: "Bonjour Lisez le billet.",
     ...overrides
