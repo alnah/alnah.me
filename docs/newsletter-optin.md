@@ -145,7 +145,7 @@ commit a personal address here: example values use `example.com`.
               <a href="mailto:contact@alnah.me" style="color:#6c757d;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px">contactez-moi</a>.
             </p>
             <p style="margin:0">
-              © Alexis Nahan &bull; www.alnah.me
+              © Alexis Nahan &bull; <a href="https://alnah.me/" style="color:#6c757d;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px">www.alnah.me</a>
             </p>
           </td>
         </tr>

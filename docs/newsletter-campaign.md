@@ -166,7 +166,7 @@ Rules:
             </p>
 
             <p style="margin:0">
-              © Alexis Nahan &bull; www.alnah.me
+              © Alexis Nahan &bull; <a href="https://alnah.me/" style="color:#343a40;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px">www.alnah.me</a>
             </p>
 
           </td>
