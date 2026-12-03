@@ -25,15 +25,10 @@ const SITE_HOST = "www.alnah.me";
 const PLAIN_TEXT_SIGNATURE = `${SITE.author.name}\n${SITE_HOST}`;
 
 const PLAIN_TEXT_FOOTER = `--
-Pour toute question, ou si vous voulez m'écrire, contactez-moi :
-${SITE.author.email}. Tous les messages sont lus.
+Pour toute question, ou si vous voulez m'écrire, répondez à ce message. Tous les messages sont lus.
 
-Vous recevez ce message parce que vous êtes inscrit. Conformément à la loi
-« informatique et libertés » du 6 janvier 1978 modifiée et au Règlement
-européen n° 2016/679/UE du 27 avril 2016, vous pouvez vous désinscrire :
-{{ UnsubscribeURL }}
-Vous pouvez aussi consulter la
-politique de confidentialité : ${absoluteUrl(NEWSLETTER.privacyHref)}
+Vous recevez ce message parce que vous êtes inscrit. Conformément à la loi « informatique et libertés » du 6 janvier 1978 modifiée et au Règlement européen n° 2016/679/UE du 27 avril 2016, vous pouvez vous désinscrire : {{ UnsubscribeURL }}
+Vous pouvez aussi consulter la politique de confidentialité : ${absoluteUrl(NEWSLETTER.privacyHref)}
 
 © ${SITE.author.name} • ${SITE_HOST}`;
 

@@ -187,16 +187,10 @@ is enabled in the admin.
 
 ```
 --
-Pour toute question, ou si vous voulez m'écrire, contactez-moi :
-contact@alnah.me. Tous les messages sont lus.
+Pour toute question, ou si vous voulez m'écrire, répondez à ce message. Tous les messages sont lus.
 
-Vous recevez ce message parce que vous êtes inscrit. Conformément à
-la loi
-« informatique et libertés » du 6 janvier 1978 modifiée et au Règlement
-européen n° 2016/679/UE du 27 avril 2016, vous pouvez vous désinscrire :
-{{ UnsubscribeURL }}
-Vous pouvez aussi consulter la
-politique de confidentialité : https://alnah.me/confidentialite/
+Vous recevez ce message parce que vous êtes inscrit. Conformément à la loi « informatique et libertés » du 6 janvier 1978 modifiée et au Règlement européen n° 2016/679/UE du 27 avril 2016, vous pouvez vous désinscrire : {{ UnsubscribeURL }}
+Vous pouvez aussi consulter la politique de confidentialité : https://alnah.me/confidentialite/
 
 © Alexis Nahan • www.alnah.me
 ```
