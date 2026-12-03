@@ -37,6 +37,12 @@ below the content slot, above the footer.
     <style>
       .nl-body a { color: #343a40; text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
       .nl-body p, .nl-body ul, .nl-body ol { margin: 0 0 18px; }
+      /* Outlook drops inherited font-family on block elements: target them directly. */
+      .nl-body p, .nl-body li, .nl-body h2, .nl-body h3,
+      .nl-body blockquote,
+      .nl-footer p {
+        font-family: 'Fira Sans', 'Helvetica Neue', Arial, sans-serif;
+      }
       .nl-body > :last-child { margin-bottom: 0; }
       .nl-body h2, .nl-body h3 { margin: 26px 0 12px; font-size: 20px; line-height: 1.3; }
       @media (min-width: 481px) {
