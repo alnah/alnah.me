@@ -47,12 +47,12 @@ const legalId = `newsletter-legal-${signupDomId}`;
         manuellement.
       </p>
     </noscript>
+    <p class="signup-legal" id={legalId}>
+      En vous abonnant, vous acceptez ma <a href={NEWSLETTER.privacyHref}>politique de confidentialité</a>.
+    </p>
     <altcha-widget challengeurl={NEWSLETTER.captchaChallengeUrl}></altcha-widget>
   </form>
   <script is:inline type="module" src={NEWSLETTER.captchaScriptUrl}></script>
-  <p class="signup-legal" id={legalId}>
-    En vous abonnant, vous acceptez ma <a href={NEWSLETTER.privacyHref}>politique de confidentialité</a>.
-  </p>
 </section>
 
 <style>
@@ -93,7 +93,8 @@ const legalId = `newsletter-legal-${signupDomId}`;
   }
 
   .signup-form :global(altcha-widget) {
-    display: block;
+    display: flex;
+    justify-content: center;
     margin-top: var(--space-2);
   }
 
