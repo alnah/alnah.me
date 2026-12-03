@@ -1,8 +1,13 @@
+const LISTMONK_ORIGIN = "https://list.alnah.me";
+
 export const NEWSLETTER = {
   heading: 'Ne manquez rien !',
   promise: "J'envoie un e-mail à chaque nouvelle publication.",
   emailPlaceholder: 'Votre adresse e-mail…',
-  subscribeAction: 'https://buttondown.com/api/emails/embed-subscribe/alnah',
+  subscribeAction: `${LISTMONK_ORIGIN}/subscription/form`,
+  listId: 'f20d7916-8b81-4af7-bc7c-1faf57538dfd',
+  captchaScriptUrl: `${LISTMONK_ORIGIN}/public/static/altcha.umd.js`,
+  captchaChallengeUrl: `${LISTMONK_ORIGIN}/api/public/captcha/altcha`,
   subscribeLabel: "S'abonner",
   privacyHref: '/confidentialite/',
   privacyNotice: "En vous abonnant, vous acceptez ma politique de confidentialité.",
