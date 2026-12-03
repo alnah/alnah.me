@@ -11,13 +11,39 @@ Ce site personnel est hébergé sur Cloudflare.
 
 Cloudflare Web Analytics mesure un trafic agrégé, comme les pages vues et les grandes tendances de trafic, sans cookies de suivi entre les sites web. Vous pouvez en savoir plus sur [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/).
 
+## Vos données
+
+J'utilise votre adresse e-mail pour la newsletter. Je ne vends pas vos données et je ne les transmets pas pour un usage commercial.
+
 ## Newsletter
 
-Si vous vous abonnez à la newsletter, j'utilise votre adresse e-mail pour envoyer un message à chaque publication, en général, une fois par semaine ou toutes les deux semaines. La base légale est votre consentement. Les abonnements utilisent une règle de double validation, et vous pouvez vous désabonner à tout moment.
+L'inscription à la newsletter commence par la saisie de votre adresse électronique. Ensuite, vous devez cliquer sur le lien de confirmation que vous recevez par courriel. Si vous ne cliquez pas, l'abonnement restera inactif et vous ne recevrez aucune newsletter. Cette double validation est faite pour vous protéger afin d'empêcher qu'une autre personne vous inscrive à votre place. Je conserve la date ainsi que l'heure de votre confirmation. Ce sont elles qui constituent la preuve de votre accord. Je ne conserve pas votre adresse IP.
 
-Si vous vous abonnez, je collecte votre adresse e-mail et des métadonnées d'abonnement comme votre inscription, votre confirmation et votre désabonnement. Je ne collecte pas votre prénom ou votre nom, sauf s'il figure dans votre e-mail.
+## Courriels
 
-J'utilise [Buttondown](https://buttondown.com/) pour gérer les abonnements et envoyer la newsletter, et [Zoho Mail](https://www.zoho.com/mail) pour recevoir les réponses à la newsletter.
+Mes courriels ne vous tracent pas. Je ne sais pas si vous ouvrez un message. Je ne sais pas sur quel lien vous cliquez puisque je n'utilise ni les pixels de suivi ni les liens tracés. Je connais uniquement le nombre d'abonnés, les rebonds et les réponses que vous m'envoyez. C'est tout.
+
+## Hébergement
+
+Je loue un serveur privé virtuel chez Netcup en Allemagne, dans l'Union européenne. Sur ce serveur, j'ai installé Listmonk, qui est un logiciel open source qui me permet de stocker les adresses électroniques de mes abonnés. Les courriels que vous recevez pour la confirmation de votre inscription ou la newsletter sont acheminés par Amazon SES depuis la région de Paris, serveur EU West 3. Cette dernière entité dans la chaîne utilise votre adresse uniquement pour la réalisation des envois.
+
+Je conserve aussi une copie de sauvegarde de cette base chez Backblaze, hors de mon serveur.
+
+## Robots
+
+Avant de valider le formulaire d'inscription à la newsletter, votre navigateur fait un petit calcul. Altcha est le composant qui s'en charge. Il ne dépose aucun cookie. Il n'appelle aucun service externe. Un programme automatisé doit refaire ces calculs à chaque tentative, ce qui ralentit les inspections massives pour protéger ma newsletter et la qualité de mes abonnés. Ce mécanisme suppose que JavaScript soit activé dans votre navigateur.
+
+## Journaux du serveur
+
+Comme serveur web, j'utilise Caddy. Il analyse votre adresse IP, l'adresse que vous demandez, le statut de votre requête et l'agent que vous utilisez pour naviguer sur le web. Ça me permet de détecter une attaque ou de diagnostiquer une panne. Je garde un maximum de 5 fichiers de journalisation. Le plus ancien disparaît dès qu'un nouveau fichier est créé.
+
+## Durées de conservation
+
+Si vous ne confirmez pas votre inscription à la newsletter, votre adresse de courriel disparaîtra après 30 jours. Votre abonnement est considéré actif jusqu'à votre désinscription volontaire. Après votre désinscription, votre adresse restera 3 ans dans ma liste d'opposition technique pour garantir qu'aucun envoi accidentel n'atterrisse dans votre boîte de courriels de nouveau.
+
+## Vos droits
+
+En vertu du RGPD, vous pouvez me demander d'accéder à vos données, de les modifier et même de les supprimer. De plus, le lien de désinscription de la newsletter vous permet de vous désinscrire en un clic. Alternativement, vous pouvez aussi m'écrire pour demander d'être retiré de la liste d'envoi.
 
 ## Services externes
 
