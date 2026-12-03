@@ -3,8 +3,11 @@
 Confirmation email sent by Listmonk when someone subscribes. It is the
 `subscriber-optin` notification, embedded in the binary
 (`static/email-templates/subscriber-optin.html`), not a template editable from
-the admin: serving this version means shipping the file in the Listmonk build,
-with `subscriber-optin.txt` for the plain-text part.
+the admin. Serving this version means mounting it over the embedded copy:
+Listmonk is started with `--static-dir /listmonk/static` and the file is placed in
+`email-templates/`, which is merged over the embedded filesystem at startup. No
+image rebuild, no fork. Version 6.2.0 loads `*.html` only: no `.txt` part is
+sent, whatever the directory contains.
 
 Design: white page, Fira Sans body, centred wordmark, prominent button, plain-text
 fallback URL. Colours and spacing follow the site.
@@ -24,6 +27,26 @@ writing `subscriber-optin.txt`.
 
 The contact address is the public one declared in `src/config/site.ts`. Never
 commit a personal address here: example values use `example.com`.
+
+## Subject
+
+A notification subject comes from the instance translation
+(`subscribers.optinSubject`), not from the template, except when the template
+carries a marked title. `notifs.GetTplSubject` extracts a `<title data-i18n>`
+rendered anywhere in the body, uses its text as the subject, then strips the
+title from the message. Without the `data-i18n` marker the title is ignored and
+the translation wins.
+
+The deployed file therefore carries:
+
+```
+<title data-i18n>Vérifiez votre adresse e-mail pour recevoir la newsletter</title>
+```
+
+The default translation says `Confirmer votre abonnement`, which reads like a
+third confirmation step after the site form and the email. This title replaces
+it for the opt-in notification only. Keep the marker: dropping it silently
+restores the default subject.
 
 ## HTML
 
@@ -107,9 +130,7 @@ commit a personal address here: example values use `example.com`.
 
               <tr>
                 <td style="padding-bottom:16px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.7;color:#212529">
-                  Vous recevrez un courriel à chaque nouvel article.
-                  Aucune donnée d'ouverture ni de clic n'est enregistrée, et votre
-                  adresse n'est ni vendue ni transmise. Je respecte vos données privées.
+                  Vous recevrez un courriel à chaque nouvel article. Votre adresse n'est ni vendue ni transmise. Je respecte vos données privées.
                 </td>
               </tr>
 
@@ -157,6 +178,9 @@ commit a personal address here: example values use `example.com`.
 
 ## Plain text
 
+Not sent by v6.2.0, which loads `*.html` only. Kept as the source for a
+future plain-text part.
+
 ```
 Le FLE et la tech
 
@@ -174,9 +198,7 @@ Vous pouvez aussi copier cette URL dans votre navigateur :
 Si vous n'êtes pas à l'origine de cette demande, ignorez ce message. Sans
 confirmation de votre part, l'adresse ne sera pas inscrite.
 
-Vous recevrez un courriel à chaque nouvel article. Aucune donnée d'ouverture
-ni de clic n'est enregistrée, et votre adresse n'est ni vendue ni transmise.
-Je respecte vos données privées.
+Vous recevrez un courriel à chaque nouvel article. Votre adresse n'est ni vendue ni transmise. Je respecte vos données privées.
 
 Merci pour votre inscription.
 
