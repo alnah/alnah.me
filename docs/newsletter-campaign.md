@@ -184,7 +184,7 @@ is enabled in the admin.
 
 ```
 --
-Pour toute question, proposition ou si vous avez juste envie d'échanger, répondez à ce message. Tous les messages sont lus. Vous recevez ce message parce que vous êtes inscrit. Conformément à la loi « informatique et libertés » du 6 janvier 1978 modifiée et au Règlement européen n° 2016/679/UE du 27 avril 2016, vous pouvez vous désinscrire : {{ UnsubscribeURL }}
+Pour toute question, proposition ou si vous avez juste envie d'échanger, contactez-moi : contact@alnah.me. Tous les messages sont lus. Vous recevez ce message parce que vous êtes inscrit. Conformément à la loi « informatique et libertés » du 6 janvier 1978 modifiée et au Règlement européen n° 2016/679/UE du 27 avril 2016, vous pouvez vous désinscrire : {{ UnsubscribeURL }}
 Vous pouvez aussi consulter la politique de confidentialité : https://alnah.me/confidentialite/
 
 © Alexis Nahan • www.alnah.me

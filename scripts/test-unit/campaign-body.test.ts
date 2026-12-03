@@ -76,9 +76,8 @@ test("campaign body: plain-text alternative carries signature and footer", () =>
   assert.ok(altBody.startsWith("Bonjour Lisez le billet."));
   assert.ok(altBody.includes(`Lire l'article : ${articleUrl}`));
   assert.ok(altBody.includes("Alexis Nahan\nwww.alnah.me"));
-  // The text part invites a reply instead of printing the mailbox address.
-  assert.ok(altBody.includes("répondez à ce message"));
-  assert.ok(!altBody.includes("contact@alnah.me"));
+  // Plain text has no hyperlink: the mailbox address is printed as is.
+  assert.ok(altBody.includes("contact@alnah.me"));
   assert.ok(altBody.includes("https://alnah.me/confidentialite/"));
   assert.ok(altBody.includes("{{ UnsubscribeURL }}"));
   assert.ok(altBody.includes("© Alexis Nahan • www.alnah.me"));
