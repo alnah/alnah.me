@@ -156,8 +156,8 @@ Rules:
             </p>
 
             <p style="margin:0 0 8px">
-              Vous recevez ce message parce que vous êtes inscrit. Aucune donnée
-              d'ouverture ni de clic n'est enregistrée. Conformément à la loi
+              Vous recevez ce message parce que vous êtes inscrit.
+              Conformément à la loi
               «&nbsp;informatique et libertés&nbsp;» du 6 janvier 1978 modifiée et au
               Règlement européen n°&nbsp;2016/679/UE du 27 avril 2016, vous pouvez vous
               <a href="{{ UnsubscribeURL }}" style="color:#343a40;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;white-space:nowrap">désinscrire</a>.
@@ -190,8 +190,8 @@ is enabled in the admin.
 Pour toute question, ou si vous voulez m'écrire, contactez-moi :
 contact@alnah.me. Tous les messages sont lus.
 
-Vous recevez ce message parce que vous êtes inscrit. Aucune donnée
-d'ouverture ni de clic n'est enregistrée. Conformément à la loi
+Vous recevez ce message parce que vous êtes inscrit. Conformément à
+la loi
 « informatique et libertés » du 6 janvier 1978 modifiée et au Règlement
 européen n° 2016/679/UE du 27 avril 2016, vous pouvez vous désinscrire :
 {{ UnsubscribeURL }}
