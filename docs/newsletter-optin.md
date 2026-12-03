@@ -130,7 +130,7 @@ restores the default subject.
 
               <tr>
                 <td style="padding-bottom:16px;font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.7;color:#212529">
-                  Vous recevrez un courriel à chaque nouvel article. Votre adresse n'est ni vendue ni transmise. Je respecte vos données privées.
+                  Votre adresse e-mail ne sera jamais vendue à un tiers. Je respecte votre vie privée. Vous pourrez vous désinscrire en un clic à tout moment.
                 </td>
               </tr>
 
@@ -198,7 +198,7 @@ Vous pouvez aussi copier cette URL dans votre navigateur :
 Si vous n'êtes pas à l'origine de cette demande, ignorez ce message. Sans
 confirmation de votre part, l'adresse ne sera pas inscrite.
 
-Vous recevrez un courriel à chaque nouvel article. Votre adresse n'est ni vendue ni transmise. Je respecte vos données privées.
+Votre adresse e-mail ne sera jamais vendue à un tiers. Je respecte votre vie privée. Vous pourrez vous désinscrire en un clic à tout moment.
 
 Merci pour votre inscription.
 
