@@ -45,6 +45,13 @@ export function checkSecurityHeaders({ headers, robots, inlineScriptHashes, cspL
     !/script-src[^;]*'unsafe-inline'/.test(cspLine),
     "_headers should not allow unsafe-inline in script-src"
   );
+  // The Altcha widget solves its challenge in a blob worker. Without an
+  // explicit worker-src, script-src is the fallback and the worker dies
+  // silently, so the signup form stops working with no visible error.
+  const workerSources = directiveSources(cspLine, "worker-src");
+  assert.ok(workerSources, "_headers CSP should declare worker-src");
+  assertIncludes(workerSources.join(" "), "'self'", "_headers CSP worker-src self");
+  assertIncludes(workerSources.join(" "), "blob:", "_headers CSP worker-src blob");
   for (const hash of inlineScriptHashes) {
     assertIncludes(headers, hash, `_headers CSP hash ${hash}`);
   }
