@@ -150,7 +150,7 @@ Rules:
           <td class="nl-footer" align="center" style="font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:12px;line-height:1.5;color:#6c757d;text-align:center">
 
             <p style="margin:0 0 8px">
-              Vous recevez ce message parce que vous êtes inscrit.
+              Vous recevez ce message parce que vous vous êtes inscrit à ma newsletter.
               Vous pouvez vous
               <a href="{{ UnsubscribeURL }}" style="color:#343a40;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;white-space:nowrap">désinscrire</a>.
               Vous pouvez aussi consulter la
@@ -181,7 +181,7 @@ is enabled in the admin.
 
 ```
 --
-Vous recevez ce message parce que vous êtes inscrit. Vous pouvez vous désinscrire : {{ UnsubscribeURL }}
+Vous recevez ce message parce que vous vous êtes inscrit à ma newsletter. Vous pouvez vous désinscrire : {{ UnsubscribeURL }}
 Vous pouvez aussi consulter la politique de confidentialité : https://alnah.me/confidentialite/
 Pour toute question, proposition ou si vous avez juste envie d'échanger, contactez-moi : contact@alnah.me.
 

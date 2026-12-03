@@ -91,7 +91,7 @@ test("campaign body: plain-text alternative order", () => {
     "Bonjour Lisez le billet.",
     `Lire l'article : ${articleUrl}`,
     "Alexis Nahan\nwww.alnah.me",
-    "\n\n--\nVous recevez ce message parce que vous êtes inscrit.",
+    "\n\n--\nVous recevez ce message parce que vous vous êtes inscrit à ma newsletter.",
     "{{ UnsubscribeURL }}",
     "https://alnah.me/confidentialite/",
     "contactez-moi",
