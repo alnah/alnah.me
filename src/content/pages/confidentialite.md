@@ -27,6 +27,8 @@ Mes courriels ne vous tracent pas. Je ne sais pas si vous ouvrez un message. Je 
 
 Je loue un serveur privé virtuel chez Netcup en Allemagne, dans l'Union européenne. Sur ce serveur, j'ai installé Listmonk, qui est un logiciel open source qui me permet de stocker les adresses électroniques de mes abonnés. Les courriels que vous recevez pour la confirmation de votre inscription ou la newsletter sont acheminés par Amazon SES depuis la région de Paris, serveur EU West 3. Cette dernière entité dans la chaîne utilise votre adresse uniquement pour la réalisation des envois.
 
+Enfin, si vous m'écrivez, votre courriel arrive dans une boîte de courriel hébergée par Infomaniak. Il s'agit d'une société localisée en Suisse, mais en adéquation avec le RGPD européen.
+
 Je conserve aussi une copie de sauvegarde de cette base chez Backblaze, hors de mon serveur.
 
 ## Robots
@@ -51,4 +53,4 @@ Ce site contient des liens vers des services externes comme GitHub, X, YouTube, 
 
 ## Contact
 
-Pour toute question liée à la confidentialité, vous pouvez m'écrire à [contact@alnah.me](mailto:contact@alnah.me).
+Pour toute question liée à la confidentialité, vous pouvez [me contacter](mailto:contact@alnah.me).
