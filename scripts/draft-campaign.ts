@@ -77,7 +77,8 @@ for (const warning of warnings) {
 }
 
 if (dryRun) {
-  process.stdout.write(`${payload.body}\n`);
+  // Both parts go out together: the campaign needs the text alternative too.
+  process.stdout.write(`${payload.body}\n\n=== text alternative ===\n${payload.altBody}\n`);
   process.exit(0);
 }
 

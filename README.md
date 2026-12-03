@@ -65,7 +65,8 @@ indented by two spaces; a line starting at column zero ends the value.
   is absolute;
 - body and text alternative must not be empty.
 
-`make newsletter SLUG=<slug> DRY=1` prints the body. Without `DRY`, the command
+`make newsletter SLUG=<slug> DRY=1` prints both parts, the body then the text
+alternative after a `=== text alternative ===` marker. Without `DRY`, the command
 creates or updates the campaign draft and sends the test to `LISTMONK_TEST_TO`.
 That address must already be a subscriber, and it stays out of the newsletter
 list. See `docs/newsletter-campaign.md` for the call-to-action block and the
