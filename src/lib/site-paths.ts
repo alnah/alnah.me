@@ -7,6 +7,12 @@
 export const POSTS_INDEX_PATH = "/articles/";
 export const CATEGORIES_INDEX_PATH = "/categories/";
 
+/** Post-submit landing page: reachable by readers, never indexed. */
+export const MERCI_PATH = "/merci/";
+
+/** Pages that exist for navigation flow only and stay out of the sitemap. */
+export const NOINDEX_PAGE_PATHS: readonly string[] = [MERCI_PATH];
+
 export function postPath(slug: string): string {
   return `/articles/${slug}/`;
 }

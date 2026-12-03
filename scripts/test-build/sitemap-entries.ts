@@ -15,6 +15,7 @@ import {
   isRedirectHtml,
   readFile
 } from "../test-helpers.ts";
+import { NOINDEX_PAGE_PATHS } from "../../src/lib/site-paths.ts";
 
 /** Sitemap dates, category archives, and the built-page parity. */
 export function checkSitemapEntries(): void {
@@ -48,6 +49,15 @@ export function checkSitemapEntries(): void {
       `sitemap must not advertise the empty category ${emptyCategoryPath}`
     );
   }
+
+  // Noindex pages are built and reachable, but never advertised.
+  for (const noindexPath of NOINDEX_PAGE_PATHS) {
+    assertFile(`dist${noindexPath}index.html`);
+    assert.ok(
+      !sitemapLastmods.has(absoluteUrl(noindexPath)),
+      `sitemap must not advertise the noindex page ${noindexPath}`
+    );
+  }
   for (const category of PUBLISHED_CATEGORIES) {
     assert.ok(
       sitemapLastmods.has(absoluteUrl(`/categories/${category}/`)),
@@ -74,6 +84,7 @@ export function checkSitemapEntries(): void {
       .filter((file) => path.basename(file) !== "404.html")
       .filter((file) => !isRedirectHtml(readFile(path.relative(process.cwd(), file))))
       .map(htmlPathToUrlPath)
+      .filter((urlPath) => !NOINDEX_PAGE_PATHS.includes(urlPath))
   );
   const sitemapPaths = new Set(
     [...sitemapLastmods.keys()].map((loc) => new URL(loc).pathname)

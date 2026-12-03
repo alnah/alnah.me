@@ -14,6 +14,7 @@ import {
   getPublishedMarkdownEntries
 } from "./src/lib/post-files.ts";
 import { buildSitemapMetadata } from "./src/lib/sitemap.ts";
+import { NOINDEX_PAGE_PATHS } from "./src/lib/site-paths.ts";
 import { SITE } from "./src/config/site.ts";
 
 // The sitemap contract is checked at config load: only published Markdown
@@ -55,7 +56,9 @@ export default defineConfig({
     sitemap({
       // Empty category archives are not generated; the sitemap only
       // lists URLs that are 200, canonical, and indexable.
-      filter: (page) => !sitemapMetadata.emptyCategoryPaths.has(new URL(page).pathname),
+      filter: (page) =>
+        !NOINDEX_PAGE_PATHS.includes(new URL(page).pathname) &&
+        !sitemapMetadata.emptyCategoryPaths.has(new URL(page).pathname),
       // Dates come from the content, never from the build.
       serialize: (item) => {
         const lastmod = sitemapMetadata.lastmodByPath.get(new URL(item.url).pathname);

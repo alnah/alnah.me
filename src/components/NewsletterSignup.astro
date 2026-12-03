@@ -1,5 +1,6 @@
 ---
 import { NEWSLETTER } from "../config/newsletter.ts";
+import { SITE } from "../config/site.ts";
 import { pageIdSuffix } from "../lib/dom-id.ts";
 
 const signupDomId = pageIdSuffix(Astro.url.pathname);
@@ -14,6 +15,7 @@ const legalId = `newsletter-legal-${signupDomId}`;
   <form class="signup-form" action={NEWSLETTER.subscribeAction} method="post">
     <label class="visually-hidden" for={emailInputId}>Adresse e-mail</label>
     <input type="hidden" name="l" value={NEWSLETTER.listId} />
+    <input type="hidden" name="next" value={NEWSLETTER.thanksUrl} />
     <input
       class="visually-hidden"
       type="text"
@@ -38,6 +40,13 @@ const legalId = `newsletter-legal-${signupDomId}`;
       </div>
       <button class="signup-button control-pill" type="submit">{NEWSLETTER.subscribeLabel}</button>
     </div>
+    <noscript>
+      <p class="signup-fallback">
+        L'inscription demande JavaScript. Sans JavaScript, écrivez à{" "}
+        <a href={`mailto:${SITE.author.email}`}>{SITE.author.email}</a> : je vous inscris
+        manuellement.
+      </p>
+    </noscript>
     <altcha-widget challengeurl={NEWSLETTER.captchaChallengeUrl}></altcha-widget>
   </form>
   <script is:inline type="module" src={NEWSLETTER.captchaScriptUrl}></script>
@@ -117,6 +126,18 @@ const legalId = `newsletter-legal-${signupDomId}`;
 
   .signup-input::placeholder {
     color: var(--color-text-muted);
+  }
+
+  .signup-fallback {
+    max-width: 30rem;
+    margin: var(--space-2) auto 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    line-height: 1.45;
+  }
+
+  .signup-fallback a {
+    color: inherit;
   }
 
   .signup-input:focus {

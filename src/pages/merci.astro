@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE } from "../config/site.ts";
+---
+
+<BaseLayout title="Merci" noindex>
+  <section class="page-shell page-pad-top content-band">
+    <div class="prose reading-column">
+      <h1>Merci</h1>
+      <p>Votre demande d'inscription a été prise en compte.</p>
+      <p>
+        Vous allez recevoir un courriel de confirmation avec un lien pour activer votre
+        abonnement. Vérifiez votre boîte de réception. Si vous n'avez rien reçu, regardez les
+        courriels indésirables. En cas de problèmes,{" "}
+        <a href={`mailto:${SITE.author.email}`}>écrivez-moi</a>.
+      </p>
+      <p><a href="/">Retour à l'accueil</a></p>
+    </div>
+  </section>
+</BaseLayout>
