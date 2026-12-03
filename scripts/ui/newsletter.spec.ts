@@ -15,6 +15,15 @@ test.describe("signup without JavaScript", () => {
   });
 });
 
+test("labels the captcha in French", async ({ page }) => {
+  await page.goto("/");
+
+  await expect(page.locator("altcha-widget")).toHaveAttribute(
+    "strings",
+    /Je ne suis pas un robot/
+  );
+});
+
 test("hides the fallback when JavaScript runs", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".signup-fallback")).toBeHidden();
