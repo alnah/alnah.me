@@ -152,9 +152,7 @@ Rules:
             <p style="margin:0 0 8px">
               Pour toute question, proposition ou si vous avez juste envie d'échanger,
               <a href="mailto:contact@alnah.me" style="color:#343a40;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px">contactez-moi</a>.
-              Tous les messages sont lus.
-              Vous recevez ce message parce que vous êtes inscrit.
-              Conformément au Règlement européen n°&nbsp;2016/679/UE du 27 avril 2016, vous pouvez vous
+              Vous pouvez vous
               <a href="{{ UnsubscribeURL }}" style="color:#343a40;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;white-space:nowrap">désinscrire</a>.
               Vous pouvez aussi consulter la
               <a href="https://alnah.me/confidentialite/" style="color:#343a40;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px">politique de confidentialité</a>.
@@ -182,7 +180,7 @@ is enabled in the admin.
 
 ```
 --
-Pour toute question, proposition ou si vous avez juste envie d'échanger, contactez-moi : contact@alnah.me. Tous les messages sont lus. Vous recevez ce message parce que vous êtes inscrit. Conformément au Règlement européen n° 2016/679/UE du 27 avril 2016, vous pouvez vous désinscrire : {{ UnsubscribeURL }}
+Pour toute question, proposition ou si vous avez juste envie d'échanger, contactez-moi : contact@alnah.me. Vous pouvez vous désinscrire : {{ UnsubscribeURL }}
 Vous pouvez aussi consulter la politique de confidentialité : https://alnah.me/confidentialite/
 
 © Alexis Nahan • www.alnah.me
@@ -190,12 +188,12 @@ Vous pouvez aussi consulter la politique de confidentialité : https://alnah.me/
 
 ## Rationale
 
-- The footer says where the address comes from: a reader who does not remember
-  subscribing is the main source of complaints.
-- It states the no-tracking promise in the same words as the confirmation email.
+- It says how to write back and how to leave, in one block: no origin line, no
+  legal citation, no tracking promise repeated in every message.
 - Retention, rights, and sub-processors are on the privacy page, which the footer
   links to.
-- `désinscrire` comes before the legal links, where the reader looks for it.
+- `désinscrire` stays visible on the same line as the invitation, where the reader
+  looks for it.
 - The name is not bold: the sender already shows it. No copyright year: the file
   is not reissued to bump a date.
 - The wordmark and its 1px separator match the confirmation email, and the footer
