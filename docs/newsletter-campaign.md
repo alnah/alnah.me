@@ -150,7 +150,7 @@ Rules:
           <td class="nl-footer" align="center" style="font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:12px;line-height:1.5;color:#6c757d;text-align:center">
 
             <p style="margin:0 0 8px">
-              Pour toute question, ou si vous voulez m'écrire,
+              Pour toute question, proposition ou si vous avez juste envie d'échanger,
               <a href="mailto:contact@alnah.me" style="color:#343a40;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px">contactez-moi</a>.
               Tous les messages sont lus.
             </p>
@@ -187,7 +187,7 @@ is enabled in the admin.
 
 ```
 --
-Pour toute question, ou si vous voulez m'écrire, répondez à ce message. Tous les messages sont lus.
+Pour toute question, proposition ou si vous avez juste envie d'échanger, répondez à ce message. Tous les messages sont lus.
 
 Vous recevez ce message parce que vous êtes inscrit. Conformément à la loi « informatique et libertés » du 6 janvier 1978 modifiée et au Règlement européen n° 2016/679/UE du 27 avril 2016, vous pouvez vous désinscrire : {{ UnsubscribeURL }}
 Vous pouvez aussi consulter la politique de confidentialité : https://alnah.me/confidentialite/
