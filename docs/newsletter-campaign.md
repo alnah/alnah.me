@@ -150,13 +150,13 @@ Rules:
           <td class="nl-footer" align="center" style="font-family:'Fira Sans','Helvetica Neue',Arial,sans-serif;font-size:12px;line-height:1.5;color:#6c757d;text-align:center">
 
             <p style="margin:0 0 8px">
-              Pour toute question, proposition ou si vous avez juste envie d'échanger,
-              <a href="mailto:contact@alnah.me" style="color:#343a40;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px">contactez-moi</a>.
               Vous recevez ce message parce que vous êtes inscrit.
               Vous pouvez vous
               <a href="{{ UnsubscribeURL }}" style="color:#343a40;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;white-space:nowrap">désinscrire</a>.
               Vous pouvez aussi consulter la
               <a href="https://alnah.me/confidentialite/" style="color:#343a40;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px">politique de confidentialité</a>.
+              Pour toute question, proposition ou si vous avez juste envie d'échanger,
+              <a href="mailto:contact@alnah.me" style="color:#343a40;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px">contactez-moi</a>.
             </p>
 
             <p style="margin:0">
@@ -181,8 +181,9 @@ is enabled in the admin.
 
 ```
 --
-Pour toute question, proposition ou si vous avez juste envie d'échanger, contactez-moi : contact@alnah.me. Vous recevez ce message parce que vous êtes inscrit. Vous pouvez vous désinscrire : {{ UnsubscribeURL }}
+Vous recevez ce message parce que vous êtes inscrit. Vous pouvez vous désinscrire : {{ UnsubscribeURL }}
 Vous pouvez aussi consulter la politique de confidentialité : https://alnah.me/confidentialite/
+Pour toute question, proposition ou si vous avez juste envie d'échanger, contactez-moi : contact@alnah.me.
 
 © Alexis Nahan • www.alnah.me
 ```
@@ -193,8 +194,8 @@ Vous pouvez aussi consulter la politique de confidentialité : https://alnah.me/
   one block: no legal citation, no tracking promise repeated in every message.
 - Retention, rights, and sub-processors are on the privacy page, which the footer
   links to.
-- `désinscrire` stays visible on the same line as the invitation, where the reader
-  looks for it.
+- The exit comes first, the invitation last: a reader who wants out stops at
+  `désinscrire`, a reader who wants to answer finds the mailbox at the end.
 - The name is not bold: the sender already shows it. No copyright year: the file
   is not reissued to bump a date.
 - The wordmark and its 1px separator match the confirmation email, and the footer

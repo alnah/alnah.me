@@ -25,8 +25,9 @@ const SITE_HOST = "www.alnah.me";
 const PLAIN_TEXT_SIGNATURE = `${SITE.author.name}\n${SITE_HOST}`;
 
 const PLAIN_TEXT_FOOTER = `--
-Pour toute question, proposition ou si vous avez juste envie d'échanger, contactez-moi : ${SITE.author.email}. Vous recevez ce message parce que vous êtes inscrit. Vous pouvez vous désinscrire : {{ UnsubscribeURL }}
+Vous recevez ce message parce que vous êtes inscrit. Vous pouvez vous désinscrire : {{ UnsubscribeURL }}
 Vous pouvez aussi consulter la politique de confidentialité : ${absoluteUrl(NEWSLETTER.privacyHref)}
+Pour toute question, proposition ou si vous avez juste envie d'échanger, contactez-moi : ${SITE.author.email}.
 
 © ${SITE.author.name} • ${SITE_HOST}`;
 

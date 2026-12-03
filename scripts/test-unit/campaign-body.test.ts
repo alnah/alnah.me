@@ -91,8 +91,10 @@ test("campaign body: plain-text alternative order", () => {
     "Bonjour Lisez le billet.",
     `Lire l'article : ${articleUrl}`,
     "Alexis Nahan\nwww.alnah.me",
-    "\n\n--\nPour toute question",
+    "\n\n--\nVous recevez ce message parce que vous êtes inscrit.",
     "{{ UnsubscribeURL }}",
+    "https://alnah.me/confidentialite/",
+    "contactez-moi",
     "© Alexis Nahan • www.alnah.me"
   ];
   const positions = markers.map((marker) => altBody.indexOf(marker));
