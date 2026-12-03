@@ -153,9 +153,6 @@ Rules:
               Pour toute question, proposition ou si vous avez juste envie d'échanger,
               <a href="mailto:contact@alnah.me" style="color:#343a40;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px">contactez-moi</a>.
               Tous les messages sont lus.
-            </p>
-
-            <p style="margin:0 0 8px">
               Vous recevez ce message parce que vous êtes inscrit.
               Conformément à la loi
               «&nbsp;informatique et libertés&nbsp;» du 6 janvier 1978 modifiée et au
@@ -187,9 +184,7 @@ is enabled in the admin.
 
 ```
 --
-Pour toute question, proposition ou si vous avez juste envie d'échanger, répondez à ce message. Tous les messages sont lus.
-
-Vous recevez ce message parce que vous êtes inscrit. Conformément à la loi « informatique et libertés » du 6 janvier 1978 modifiée et au Règlement européen n° 2016/679/UE du 27 avril 2016, vous pouvez vous désinscrire : {{ UnsubscribeURL }}
+Pour toute question, proposition ou si vous avez juste envie d'échanger, répondez à ce message. Tous les messages sont lus. Vous recevez ce message parce que vous êtes inscrit. Conformément à la loi « informatique et libertés » du 6 janvier 1978 modifiée et au Règlement européen n° 2016/679/UE du 27 avril 2016, vous pouvez vous désinscrire : {{ UnsubscribeURL }}
 Vous pouvez aussi consulter la politique de confidentialité : https://alnah.me/confidentialite/
 
 © Alexis Nahan • www.alnah.me
