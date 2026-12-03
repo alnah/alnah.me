@@ -152,6 +152,7 @@ Rules:
             <p style="margin:0 0 8px">
               Pour toute question, proposition ou si vous avez juste envie d'échanger,
               <a href="mailto:contact@alnah.me" style="color:#343a40;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px">contactez-moi</a>.
+              Vous recevez ce message parce que vous êtes inscrit.
               Vous pouvez vous
               <a href="{{ UnsubscribeURL }}" style="color:#343a40;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;white-space:nowrap">désinscrire</a>.
               Vous pouvez aussi consulter la
@@ -180,7 +181,7 @@ is enabled in the admin.
 
 ```
 --
-Pour toute question, proposition ou si vous avez juste envie d'échanger, contactez-moi : contact@alnah.me. Vous pouvez vous désinscrire : {{ UnsubscribeURL }}
+Pour toute question, proposition ou si vous avez juste envie d'échanger, contactez-moi : contact@alnah.me. Vous recevez ce message parce que vous êtes inscrit. Vous pouvez vous désinscrire : {{ UnsubscribeURL }}
 Vous pouvez aussi consulter la politique de confidentialité : https://alnah.me/confidentialite/
 
 © Alexis Nahan • www.alnah.me
@@ -188,8 +189,8 @@ Vous pouvez aussi consulter la politique de confidentialité : https://alnah.me/
 
 ## Rationale
 
-- It says how to write back and how to leave, in one block: no origin line, no
-  legal citation, no tracking promise repeated in every message.
+- It says where the address comes from, how to write back and how to leave, in
+  one block: no legal citation, no tracking promise repeated in every message.
 - Retention, rights, and sub-processors are on the privacy page, which the footer
   links to.
 - `désinscrire` stays visible on the same line as the invitation, where the reader
