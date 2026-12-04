@@ -25,11 +25,7 @@ Mes courriels ne vous tracent pas. Je ne sais pas si vous ouvrez un message. Je 
 
 ## Hébergement
 
-Je loue un serveur privé virtuel chez Netcup en Allemagne, dans l'Union européenne. Sur ce serveur, j'ai installé Listmonk, qui est un logiciel open source qui me permet de stocker les adresses électroniques de mes abonnés. Les courriels que vous recevez pour la confirmation de votre inscription ou la newsletter sont acheminés par Amazon SES depuis la région de Paris, serveur EU West 3. Cette dernière entité dans la chaîne utilise votre adresse uniquement pour la réalisation des envois.
-
-Enfin, si vous m'écrivez, votre courriel arrive dans une boîte de courriel hébergée par Infomaniak. Il s'agit d'une société localisée en Suisse, mais en adéquation avec le RGPD européen.
-
-Je conserve aussi une copie de sauvegarde de cette base chez Backblaze, hors de mon serveur.
+Je loue un serveur privé virtuel chez Netcup à Nuremberg, en Allemagne. Sur ce serveur, j'ai installé Listmonk. Il s'agit d'un logiciel open source qui me permet de stocker les adresses électroniques de mes abonnés. Les courriels que vous recevez pour la confirmation de votre inscription ou la newsletter sont acheminés par Amazon SES depuis la région de Paris, en France. Si vous m'écrivez, votre courriel arrive dans une boîte de courriel hébergée par Infomaniak dans le canton de Genève, en Suisse. Je conserve aussi une copie de sauvegarde chiffrée de la base de données des abonnés chez Backblaze à Amsterdam, aux Pays-Bas. Le choix de ces fournisseurs et de leur localisation sont pensés pour respecter strictement [le règlement général sur la protection des données (RGPD)](https://www.cnil.fr/fr/reglement-europeen-protection-donnees).
 
 ## Robots
 
