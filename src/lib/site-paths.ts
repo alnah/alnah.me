@@ -6,6 +6,7 @@
 
 export const POSTS_INDEX_PATH = "/articles/";
 export const CATEGORIES_INDEX_PATH = "/categories/";
+export const PRIVACY_PATH = "/confidentialite/";
 
 /** Post-submit landing page: reachable by readers, never indexed. */
 export const MERCI_PATH = "/merci/";

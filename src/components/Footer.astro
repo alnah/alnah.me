@@ -1,6 +1,7 @@
 ---
 import ContactLinks from "./ContactLinks.astro";
 import { SITE } from "../config/site.ts";
+import { PRIVACY_PATH } from "../lib/site-paths.ts";
 
 interface Props {
   reuseUrl?: string;
@@ -16,6 +17,8 @@ const currentYear = new Date().getFullYear();
     <div class="footer-copy">
       <p class="footer-copyright">
         <a href={SITE.aboutPath}>© {currentYear} {SITE.author.name}</a>
+        <span aria-hidden="true">·</span>
+        <a href={PRIVACY_PATH}>Politique de confidentialité</a>
       </p>
       <div class="footer-links">
         {
@@ -61,6 +64,8 @@ const currentYear = new Date().getFullYear();
 
   .footer-copyright {
     display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
     align-items: center;
     min-height: 2rem;
     margin: 0;
@@ -121,6 +126,12 @@ const currentYear = new Date().getFullYear();
       gap: var(--space-2);
       justify-items: center;
       min-height: 0;
+    }
+
+    .footer-copyright {
+      display: grid;
+      gap: var(--space-2);
+      justify-items: center;
     }
 
     .footer-copy span[aria-hidden="true"] {

@@ -1,5 +1,5 @@
 import { SITE } from "./site.ts";
-import { MERCI_PATH } from "../lib/site-paths.ts";
+import { MERCI_PATH, PRIVACY_PATH } from "../lib/site-paths.ts";
 
 const LISTMONK_ORIGIN = "https://list.alnah.me";
 
@@ -29,6 +29,6 @@ export const NEWSLETTER = {
     ariaLinkLabel: 'Visiter Altcha.org',
   },
   subscribeLabel: "S'abonner",
-  privacyHref: '/confidentialite/',
+  privacyHref: PRIVACY_PATH,
   privacyNotice: "En vous abonnant, vous acceptez ma politique de confidentialité.",
 } as const
