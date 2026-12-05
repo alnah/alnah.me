@@ -1,52 +1,40 @@
 ---
-title: "Confidentialité"
+title: "Politique de confidentialité"
 description: "Découvrez la politique de confidentialité de mon site et les services tiers utilisés."
 ---
 
-# Confidentialité
+# Politique de confidentialité
 
-Ce site personnel est hébergé sur Cloudflare.
+Je suis Alexis Nahan et je déclare être le responsable de ce site. Pour toute question, vous pouvez [me contacter](mailto:contact@alnah.me). L'utilisation de vos données personnelles se limite aux statistiques agrégées, à la newsletter, aux journaux du serveur ainsi qu'à la sécurité du serveur. La newsletter dépend de votre consentement. Les logs du serveur et sa sécurité sont fondés sur mon droit à protéger le site, tandis que les correspondances sont appuyées sur mon intérêt à vous répondre. Les prestataires auxquels j'ai recours sont nécessaires au bon fonctionnement du site.
 
 ## Statistiques
 
-Cloudflare Web Analytics mesure un trafic agrégé, comme les pages vues et les grandes tendances de trafic, sans cookies de suivi entre les sites web. Vous pouvez en savoir plus sur [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/).
-
-## Vos données
-
-J'utilise votre adresse e-mail pour la newsletter. Je ne vends pas vos données et je ne les transmets pas pour un usage commercial.
+Cloudflare Web Analytics mesure le trafic agrégé. Cela signifie que je connais uniquement les pages vues et les grandes tendances du trafic. Toutefois, ce service ne dépose pas de cookies. Il ne me permet pas non plus de savoir d'où vous venez et où vous allez quand vous êtes sur mon site. Enfin, il ne construit pas de profil de visiteurs.
 
 ## Newsletter
 
-L'inscription à la newsletter commence par la saisie de votre adresse électronique. Ensuite, vous devez cliquer sur le lien de confirmation que vous recevez par courriel. Si vous ne cliquez pas, l'abonnement restera inactif et vous ne recevrez aucune newsletter. Cette double validation est faite pour vous protéger afin d'empêcher qu'une autre personne vous inscrive à votre place. Je conserve la date ainsi que l'heure de votre confirmation. Ce sont elles qui constituent la preuve de votre accord. Je ne conserve pas votre adresse IP.
+L'inscription à la newsletter commence par la saisie de votre adresse électronique. Ensuite, vous recevez un courriel de confirmation et vous pouvez cliquer sur le lien qu'il contient. Si vous ne cliquez pas sur le lien, l'abonnement restera inactif et vous ne recevrez donc pas de newsletter. Cette double validation est faite pour vous protéger afin d'empêcher qu'une autre personne vous inscrive à votre place. Évidemment, je conserve votre adresse de messagerie. Je conserve aussi la date et l'heure de votre consentement. Elles constituent la preuve de votre accord. J'enregistre aussi l'état de votre abonnement. Je ne conserve pas votre adresse IP. Mes courriels ne vous tracent pas. Je ne sais pas si vous ouvrez un message. Je ne sais pas sur quel lien vous cliquez. Je connais uniquement le nombre d'abonnés, les rebonds et les réponses que vous m'envoyez.
 
-## Courriels
+## Prestataires
 
-Mes courriels ne vous tracent pas. Je ne sais pas si vous ouvrez un message. Je ne sais pas sur quel lien vous cliquez puisque je n'utilise ni les pixels de suivi ni les liens tracés. Je connais uniquement le nombre d'abonnés, les rebonds et les réponses que vous m'envoyez. C'est tout.
-
-## Hébergement
-
-Je loue un serveur privé virtuel chez Netcup à Nuremberg, en Allemagne. Sur ce serveur, j'ai installé Listmonk. Il s'agit d'un logiciel open source qui me permet de stocker les adresses électroniques de mes abonnés. Les courriels que vous recevez pour la confirmation de votre inscription ou la newsletter sont acheminés par Amazon SES depuis la région de Paris, en France. Si vous m'écrivez, votre courriel arrive dans une boîte de courriel hébergée par Infomaniak dans le canton de Genève, en Suisse. Je conserve aussi une copie de sauvegarde chiffrée de la base de données des abonnés chez Backblaze à Amsterdam, aux Pays-Bas. Le choix de ces fournisseurs et de leur localisation sont pensés pour respecter strictement [le règlement général sur la protection des données (RGPD)](https://www.cnil.fr/fr/reglement-europeen-protection-donnees).
+Cloudflare, aux États-Unis, est l'hébergeur de mon site et le responsable de mon domaine. C'est ce prestataire qui me fournit les statistiques agrégées encadrées par le Data Privacy Framework. Amazon Web Services fait l'acheminement des courriels de confirmation et de la newsletter depuis la région de Paris. Si vous m'écrivez, votre message arrive dans une boîte hébergée par Infomaniak dans le canton de Genève en Suisse. Ils sont responsables de l'hébergement de ma boîte de réception, et en adéquation avec le Règlement général de la protection des données européen. Je conserve chez Backblaze une copie chiffrée de la base des abonnés. Ils stockent les sauvegardes à Amsterdam, aux Pays-Bas. Amazon Web Services et Backblaze sont des entreprises états-uniennes mais j'utilise leurs centres de données en Europe. Je loue aussi un serveur privé virtuel chez Netcup à Nuremberg, en Allemagne. Sur ce serveur, j'ai installé Listmonk. Il s'agit d'un logiciel open-source qui stocke les adresses des abonnés. Il n'y a aucun autre destinataire de vos données. Je ne les vends pas et je ne les transmets pas à des fins commerciales.
 
 ## Robots
 
-Avant de valider le formulaire d'inscription à la newsletter, votre navigateur fait un petit calcul. Altcha est le composant qui s'en charge. Il ne dépose aucun cookie. Il n'appelle aucun service externe. Un programme automatisé doit refaire ces calculs à chaque tentative, ce qui ralentit les inspections massives pour protéger ma newsletter et la qualité de mes abonnés. Ce mécanisme suppose que JavaScript soit activé dans votre navigateur.
+Avant de valider le formulaire d'inscription à la newsletter, je demande à votre navigateur de faire un calcul avec Altcha. Ce programme doit refaire les calculs à chaque tentative. Cela protège ma newsletter des inspections automatiques et garantit la qualité de mes abonnés. Altcha suppose que JavaScript soit activé dans votre navigateur. Il ne laisse aucun cookie. Il n'appelle pas non plus de service externe.
 
-## Journaux du serveur
+## Logs du serveur
 
-Comme serveur web, j'utilise Caddy. Il analyse votre adresse IP, l'adresse que vous demandez, le statut de votre requête et l'agent que vous utilisez pour naviguer sur le web. Ça me permet de détecter une attaque ou de diagnostiquer une panne. Je garde un maximum de 5 fichiers de journalisation. Le plus ancien disparaît dès qu'un nouveau fichier est créé.
+J'utilise Caddy en tant que serveur web. Il est responsable d'analyser votre adresse IP, l'adresse que vous sollicitez, le statut de votre requête et l'agent que vous utilisez pour naviguer sur le web. Toutes ces informations constituent des logs qui me permettent de détecter une attaque ou de diagnostiquer une panne du serveur.
 
 ## Durées de conservation
 
-Si vous ne confirmez pas votre inscription à la newsletter, votre adresse de courriel disparaîtra après 30 jours. Votre abonnement est considéré actif jusqu'à votre désinscription volontaire. Après votre désinscription, votre adresse restera 3 ans dans ma liste d'opposition technique pour garantir qu'aucun envoi accidentel n'atterrisse dans votre boîte de courriels de nouveau.
+Si vous ne confirmez pas votre inscription à la newsletter, votre adresse de courriel disparaît au bout de 30 jours. Votre abonnement est considéré actif jusqu'à votre désinscription volontaire. Après votre désinscription, votre adresse reste 3 ans dans ma liste d'opposition technique pour garantir qu'aucun envoi accidentel n'atterrisse à nouveau dans votre boîte de courriels. Je garde au maximum cinq fichiers de journalisation : le plus ancien disparaît dès qu'un nouveau fichier est créé.
 
-## Vos droits
+## Vos données, vos droits
 
-En vertu du RGPD, vous pouvez me demander d'accéder à vos données, de les modifier et même de les supprimer. De plus, le lien de désinscription de la newsletter vous permet de vous désinscrire en un clic. Alternativement, vous pouvez aussi m'écrire pour demander d'être retiré de la liste d'envoi.
+Vous avez le droit de me demander d'accéder à vos données, de les modifier, de les effacer, de limiter leur traitement, ou encore de les récupérer. Vous pouvez annuler votre consentement à la newsletter à tout moment grâce au lien de désinscription en un clic. Sinon, vous pouvez aussi m'écrire pour demander d'être retiré de la liste des abonnés. Enfin, vous pouvez faire une réclamation auprès de l'autorité de contrôle compétente pour votre pays de résidence, comme la CNIL, en France.
 
 ## Services externes
 
-Ce site contient des liens vers des services externes comme GitHub, X, YouTube, TikTok et LinkedIn. Quand vous suivez ces liens, leurs propres politiques de confidentialité et leurs conditions s'appliquent.
-
-## Contact
-
-Pour toute question liée à la confidentialité, vous pouvez [me contacter](mailto:contact@alnah.me).
+Mon site contient des liens vers des services externes. Quand vous suivez un lien, les politiques de confidentialité de ces services s'appliquent.
