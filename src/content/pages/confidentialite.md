@@ -29,7 +29,7 @@ J'utilise Caddy en tant que serveur web. Il est responsable d'analyser votre adr
 
 ## Durées de conservation
 
-Si vous ne confirmez pas votre inscription à la newsletter, votre adresse de courriel disparaît au bout de 30 jours. Votre abonnement est considéré actif jusqu'à votre désinscription volontaire. Après votre désinscription, votre adresse reste 3 ans dans ma liste d'opposition technique pour garantir qu'aucun envoi accidentel n'atterrisse à nouveau dans votre boîte de courriels. Les logs du serveur sont conservés au maximum 14 jours, puis supprimés automatiquement.
+Si vous ne confirmez pas votre inscription à la newsletter, votre adresse de courriel disparaît au bout de 30 jours. Votre abonnement est considéré actif jusqu'à votre désinscription volontaire. Après votre désinscription, votre adresse reste 3 ans dans ma liste d'opposition technique pour garantir qu'aucun envoi accidentel n'atterrisse à nouveau dans votre boîte de courriels.
 
 ## Vos données, vos droits
 
