@@ -25,7 +25,7 @@ J'utilise Altcha pour protéger le formulaire d'inscription à la newsletter con
 
 ## Logs du serveur
 
-J'utilise des logs temporaires sur mon serveur privé virtuel pour détecter une attaque ou diagnostiquer une panne du serveur. Ces logs contiennent votre adresse IP, le statut de votre requête et le navigateur que vous utilisez pour parcourir le web. De cette manière, je peux bloquer une adresse IP malveillante définitivement ou temporairement afin de protéger mon serveur. Dans la mesure où le serveur contient la base de données avec vos adresses e-mail, cette politique de sécurité est nécessaire pour protéger vos données personnelles. Ils ne sont pas envoyés à un service tiers.
+J'utilise des logs temporaires sur mon serveur privé virtuel pour détecter une attaque ou diagnostiquer une panne du serveur. Ces logs contiennent votre adresse IP, le statut de votre requête et le navigateur que vous utilisez pour parcourir le web. De cette manière, je peux bloquer une adresse IP malveillante définitivement ou temporairement afin de protéger mon serveur. Dans la mesure où le serveur contient la base de données avec vos adresses e-mail, cette politique de sécurité est nécessaire pour protéger vos données personnelles. Les logs du serveur ne sont pas envoyés à un service tiers.
 
 ## Durées de conservation
 
