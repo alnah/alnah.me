@@ -51,6 +51,17 @@ The sitemap only lists URLs that are 200, canonical, and indexable:
 - `lastmod` comes from the post frontmatter (`lastmod`, else `date`), never from
   the build; archive URLs inherit the newest date of the posts they list.
 
+## Vulnerability disclosure
+
+`scripts/prepare-static.ts` regenerates `public/.well-known/security.txt` on
+every build, from `src/lib/security-txt.ts`; `.gitignore` keeps the output out
+of the repository. `Expires` is 180 days ahead, so the file cannot go stale.
+`Preferred-Languages` is absent: English is the default. `/security.txt` 301s
+to the well-known path.
+
+`SECURITY.md` is the policy the file points to. `scripts/test-build/security-txt.ts`
+holds the RFC 9116 checks.
+
 ## Tests
 
 - `scripts/build-expectations.ts` derives what the build must contain from the

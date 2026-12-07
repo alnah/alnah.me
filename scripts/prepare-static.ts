@@ -16,6 +16,7 @@ import {
   type MarkdownPostEntry
 } from "../src/lib/post-files.ts";
 import { buildLegacyRedirectLines } from "../src/lib/legacy-redirects.ts";
+import { SECURITY_TXT_PATH, buildSecurityTxt } from "../src/lib/security-txt.ts";
 
 const cwd = process.cwd();
 const contentRoot = path.join(cwd, "src/content/posts");
@@ -29,6 +30,7 @@ const legacyLicenseTarget = path.join(cwd, "public/LICENSE");
 const licensesSourceDir = path.join(cwd, "LICENSES");
 const licensesTargetDir = path.join(cwd, "public/LICENSES");
 const rawPostsRoot = path.join(cwd, "public/raw/posts");
+const securityTxtPath = path.join(cwd, "public", SECURITY_TXT_PATH);
 const tempFilePrefix = ".prepare-static-";
 const currentYear = new Date().getFullYear();
 const rawAttribution = `© ${currentYear} [${SITE.author.name}](${new URL(SITE.aboutPath, SITE.siteUrl).toString()}) · [${SITE.license.name}](${SITE.license.url})`;
@@ -213,6 +215,10 @@ await fs.rm(legacyLicenseTarget, { force: true });
 await copyLicenseFiles();
 await writeFileAtomically(redirectsPath, await buildRedirectLines(publishedEntries));
 await writeRawMarkdown(publishedEntries);
+// `Expires` rolls on every regeneration, so the disclosure file cannot go
+// stale while the site keeps building.
+await writeFileAtomically(securityTxtPath, buildSecurityTxt(new Date()));
 console.log(
-  "prepare-static: wrote public/_redirects, public/LICENSE.txt, public/LICENSES, and public/raw/posts"
+  "prepare-static: wrote public/.well-known/security.txt, public/_redirects, " +
+    "public/LICENSE.txt, public/LICENSES, and public/raw/posts"
 );

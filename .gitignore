@@ -42,6 +42,7 @@ public/LICENSE.txt
 public/LICENSES/
 public/raw/
 public/_redirects
+public/.well-known/
 
 # Test artifacts
 coverage/

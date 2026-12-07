@@ -33,3 +33,8 @@
 
 /raw/posts/:slug.md
   Link: </articles/:slug/>; rel="canonical"
+
+# RFC 9116 asks for text/plain with utf-8; the extension alone is not a
+# contract, so the type is pinned instead of inherited from the host.
+/.well-known/security.txt
+  Content-Type: text/plain; charset=utf-8

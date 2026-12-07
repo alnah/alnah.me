@@ -49,6 +49,18 @@ test('redirects: aliases and legacy paths', () => {
     dedupedLegacy.some(([from]) => from === "/categories/outils"),
     "the slashless legacy spelling is kept"
   );
+  assert.deepEqual(
+    buildLegacyRedirectLines().filter((line) => line.startsWith("/security.txt ")),
+    ["/security.txt /.well-known/security.txt 301"],
+    "the legacy root security.txt path reaches the well-known file"
+  );
+  assert.deepEqual(
+    dedupeRedirects(
+      legacyRedirectTargets().filter(([from]) => from.startsWith("/security.txt"))
+    ),
+    [["/security.txt", "/.well-known/security.txt"]],
+    "Astro gets one spelling for the security.txt alias"
+  );
   assert.ok(
     buildLegacyRedirectLines().includes("/about /a-propos/ 301") &&
       buildLegacyRedirectLines().includes("/about/ /a-propos/ 301"),
