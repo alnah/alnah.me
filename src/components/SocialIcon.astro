@@ -1,8 +1,5 @@
 ---
 import githubIcon from "../assets/social/github.svg?raw";
-import xIcon from "../assets/social/x.svg?raw";
-import youtubeIcon from "../assets/social/youtube.svg?raw";
-import tiktokIcon from "../assets/social/tiktok.svg?raw";
 import linkedinIcon from "../assets/social/linkedin.svg?raw";
 import mailIcon from "../assets/social/email.svg?raw";
 import whatsappIcon from "../assets/social/whatsapp.svg?raw";
@@ -12,9 +9,6 @@ import telegramIcon from "../assets/social/telegram.svg?raw";
 interface Props {
   icon:
     | "github"
-    | "x"
-    | "youtube"
-    | "tiktok"
     | "linkedin"
     | "email"
     | "whatsapp"
@@ -26,9 +20,6 @@ const { icon } = Astro.props;
 
 const iconMap = {
   github: githubIcon,
-  x: xIcon,
-  youtube: youtubeIcon,
-  tiktok: tiktokIcon,
   linkedin: linkedinIcon,
   email: mailIcon,
   whatsapp: whatsappIcon,

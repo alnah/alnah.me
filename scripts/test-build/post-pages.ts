@@ -33,7 +33,6 @@ export function checkPostPages({ posts, searchIndex }: BuiltSite): void {
     assert.ok(anchorHrefs(dom).includes(post.rawPath), `${post.slug} raw reuse link`);
 
     for (const platform of [
-      "twitter.com/intent/tweet",
       "linkedin.com/sharing/share-offsite",
       "wa.me/?text=",
       "facebook.com/sharer/sharer.php",

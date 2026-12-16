@@ -2,9 +2,6 @@ import { POSTS_INDEX_PATH } from '../lib/site-paths.ts'
 
 const requiredContactIds = [
   'github',
-  'x',
-  'youtube',
-  'tiktok',
   'linkedin',
   'email',
 ] as const
@@ -15,9 +12,6 @@ export type ContactId = (typeof requiredContactIds)[number]
 // as the person `sameAs` list in the structured data.
 export const SOCIAL_CONTACT_IDS: readonly ContactId[] = [
   'github',
-  'x',
-  'youtube',
-  'tiktok',
   'linkedin',
 ]
 
@@ -114,21 +108,6 @@ export const SITE = {
       id: 'github',
       label: 'GitHub',
       href: 'https://github.com/alnah',
-    },
-    {
-      id: 'x',
-      label: 'X',
-      href: 'https://x.com/_alnah',
-    },
-    {
-      id: 'youtube',
-      label: 'YouTube',
-      href: 'https://www.youtube.com/@alnah_chan',
-    },
-    {
-      id: 'tiktok',
-      label: 'TikTok',
-      href: 'https://www.tiktok.com/@_alnah',
     },
     {
       id: 'linkedin',
